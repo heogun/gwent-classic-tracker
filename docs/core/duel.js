@@ -1,9 +1,9 @@
 import {byId,lanes,sides,has,newGame,leaderActive,scoreRow,isCold,weatherRows,
   burnTargets,burn,transform,settle,clearField,matchWinner} from './board.js'
 import {RNG,deriveSeed} from '../lib/rng.js'
-import {valid,shuffled,pick} from './deck.js'
+import {valid,shuffled,pick,musterTarget} from './deck.js'
 
-const leaders = {
+export const leaders = {
   NOR001:'fog',NOR002:'clear',NOR003:'burn1',NOR004:'horn2',NOR005:'burn2',
   NIL001:'rain',NIL002:'passive',NIL003:'scout',NIL004:'steal',NIL005:'passive',
   MON001:'passive',MON002:'recover',MON003:'horn0',MON004:'trade',MON005:'weather',
@@ -26,9 +26,10 @@ function used(pl,id) {
   const key=byId[id].group
   if(!pl.used.includes(key)) pl.used.push(key)
 }
-export function start(decks,seed) {
-  if(decks.length!==2 || !decks.every(d=>valid(d))) throw Error('invalid deck')
+export function start(decks,seed,rules='classic') {
+  if(decks.length!==2 || !decks.every(d=>valid(d,false,rules))) throw Error('invalid deck')
   const b=newGame(...decks.map(d=>d.faction))
+  b.rules=rules
   const rng=new RNG(seed)
   for(const p of sides) {
     const {leader,ids}=decks[p]
@@ -120,7 +121,7 @@ function destroy(b,p,r) {
   burn(b,targets)
   for(const x of targets) b.players[x.p].grave.push(x.id)
 }
-function deploy(b,p,id,r,rng) {
+function deploy(b,p,id,r,rng,entry) {
   const a=b.players[p],c=byId[id]
   used(a,id)
   const row=b.players[has(c,'spy')?1-p:p].rows[r]
@@ -133,6 +134,7 @@ function deploy(b,p,id,r,rng) {
     for(const source of [a.deck,a.hand]) {
       for(let i=source.length-1;i>=0;i--) if(c.allies.includes(byId[source[i]].group)) found.push(source.splice(i,1)[0])
     }
+    if(entry)entry.pulled=found.length
     for(const ally of found) deploy(b,p,ally,byId[ally].lanes[0],rng)
     if(found.length) shuffled(a.deck,rng)
   }
@@ -288,11 +290,11 @@ export function execute(b,m) {
         if(m.k==='medic') remove(a.grave,m.id)
         else delete b.revive
         b.phase='play'
-        deploy(b,p,m.id,m.r,rng)
+        deploy(b,p,m.id,m.r,rng,b.log.at(-1))
         break
       case 'play':
         remove(a.hand,m.id)
-        if(m.e==='unit') deploy(b,p,m.id,m.r,rng)
+        if(m.e==='unit') deploy(b,p,m.id,m.r,rng,b.log.at(-1))
         else special(b,p,m)
         break
     }
@@ -302,13 +304,24 @@ export function execute(b,m) {
   return b
 }
 
+function companionState(a) {
+  const status={}
+  for(const id of a.hand) {
+    const target=musterTarget(id)
+    if(!target)continue
+    status[id]=a.hand.includes(target)?'hand':a.deck.includes(target)||a.swaps.includes(target)?'deck':
+      a.rows.some(row=>row.ids.includes(target))?'field':a.grave.includes(target)?'grave':'missing'
+  }
+  return status
+}
+
 // The guest only receives public information and their own choices. Never send RNG or deck order.
 export function viewFor(b,seat) {
   const {history,finished,winner,turn,seq,phase,weather,log}=b
-  return {history,finished,winner,turn,seq,phase,weather,log,
+  return {history,finished,winner,turn,seq,phase,weather,log,rules:b.rules??'classic',
     players:b.players.map((a,i)=>({
       rows:a.rows,leader:a.leader,faction:a.faction,gems:a.gems,passed:a.passed,spent:a.spent,
       handCount:a.hand.length,deckCount:a.deck.length,grave:a.grave,
-      ...(i===seat?{hand:a.hand,scouted:a.scouted,swaps:a.swaps.length,used:a.used}:{})
+      ...(i===seat?{hand:a.hand,scouted:a.scouted,swaps:a.swaps.length,used:a.used,companions:companionState(a)}:{})
     })),moves:turn===seat?legal(b):[]}
 }

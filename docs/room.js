@@ -27,10 +27,10 @@ function safeView(v) {
     v.moves.length<1000&&v.moves.every(m=>(!m.id||card(m.id))&&(!m.target||card(m.target))&&
       (m.r===undefined||index(m.r))&&['play','leader','first','ready','swap','discard','fetch','medic','revive','pass'].includes(m.k))
 }
-export function openRoom(code,deck,notify) {
+export function openRoom(code,deck,notify,rules='classic') {
   const hosting=!code
   code=code||token()
-  if(!codePattern.test(code)||!valid(deck)) throw Error('Invalid room')
+  if(!codePattern.test(code)||!valid(deck,false,rules)) throw Error('Invalid room')
   const me=hosting?0:1, guestKey=token()+token()
   let peer,connection,board,view,lockedKey,closed=false,timer,retry,attempt=0,wait=false
   const report=(status)=>{if(!closed)notify({status,code,view,me,wait})}
@@ -43,7 +43,11 @@ export function openRoom(code,deck,notify) {
     if(closed || !data || data.type==null) return
     if(hosting) {
       if(data.type==='join') {
-        if(!valid(data.deck)||typeof data.key!=='string'||!/^\w{18}$/.test(data.key)||
+        if((data.rules??'classic')!==rules){
+          c.send({type:'rules',rules})
+          return
+        }
+        if(!valid(data.deck,false,rules)||typeof data.key!=='string'||!/^\w{18}$/.test(data.key)||
           (lockedKey && lockedKey!==data.key)) {
           c.send({type:'busy'})
           return
@@ -52,16 +56,17 @@ export function openRoom(code,deck,notify) {
         const prev=connection
         connection=c
         if(prev && prev!==c) prev.close()
-        board??=start([deck,data.deck],random())
+        board??=start([deck,data.deck],random(),rules)
         publish()
       } else if(c===connection && board && data.type==='act'){
         submit(board,1,data.seq,data.index)
         publish()
       } else if(c===connection && data.type==='leave') report('left')
     } else if(c===connection) {
+      if(data.type==='rules'){report(data.rules==='advanced'?'needAdvanced':'needClassic');return}
       if(data.type==='busy') {report('busy');return}
       if(data.type==='leave') {report('left');return}
-      if(data.type!=='state'||!safeView(data.value)||data.value.seq<(view?.seq??0))return
+      if(data.type!=='state'||!safeView(data.value)||(data.value.rules??'classic')!==rules||data.value.seq<(view?.seq??0))return
       clearTimeout(timer)
       wait=false
       attempt=0
@@ -80,7 +85,7 @@ export function openRoom(code,deck,notify) {
     c.on('error',()=>dropped(c))
     c.on('close',()=>dropped(c))
     c.on('data',message=>{try{receive(c,message)}catch{c.close();dropped(c)}})
-    if(!hosting) c.on('open',()=>c.send({type:'join',deck,key:guestKey}))
+    if(!hosting) c.on('open',()=>c.send({type:'join',deck,key:guestKey,rules}))
   }
   function connect(){
     if(closed||!peer?.open)return

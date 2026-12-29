@@ -1,7 +1,10 @@
 import {t} from './lib/i18n.js'
 import {byId, groups, pools, sides, lanes, has, newGame, score, verdict, settle, matchWinner,
   quickValues, clearField, burnTargets, burn, transform, weatherRows, isCold, factions} from './core/board.js'
-import {icon, gem, crest, rowIcons} from './icons.js'
+import {abilityIcon,cardMarks,rowIcon} from './marks.js'
+import {sound} from './sound.js'
+import {cardSounds,effectSound} from './core/feedback.js'
+import {icon, gem, crest} from './icons.js'
 import {main,modal,button,controls,openModal,toast,read,save,options,fname,name,lane,esc,
   searchField,matchText,cardItem,effect} from './ui.js'
 
@@ -26,8 +29,8 @@ function playerPanel(p,s) {
     const cold=isCold(board.weather,r)
     const boosted=row.horn || row.ids.some(id=>has(byId[id],'horn'))
     return `<div class="line ${cold?'cold':''}">
-      ${button('edit '+pr,icon(rowIcons[r],25)+`<span>${lane(r)}</span>${row.ids.length?`<small>${row.ids.length}</small>`:''}`,'rowname',lock)}
-      ${button('horn '+pr,icon('horn',23),'horn '+(boosted?'active':''),`${lock} aria-label="${label} ${t('effect.horn')}" title="${t(row.horn?'hornOn':'hornOff')}" aria-pressed="${row.horn}"`)}
+      ${button('edit '+pr,rowIcon(r)+`<span>${lane(r)}</span>${row.ids.length?`<small>${row.ids.length}</small>`:''}`,'rowname',lock)}
+      ${button('horn '+pr,abilityIcon('horn'),'horn '+(boosted?'active':''),`${lock} aria-label="${label} ${t('effect.horn')}" title="${t(row.horn?'hornOn':'hornOff')}" aria-pressed="${row.horn}"`)}
       <div class="step">
         ${button('minus '+pr,icon('minus'),'adjust',`aria-label="${label} −1" ${lock||(!row.manual?'disabled':'')}`)}
         ${button('edit '+pr,String(val),'value '+(val>999?'long':''),`aria-label="${label} ${t('pts',{n:val})} · ${t('change')}" ${lock}`)}
@@ -43,7 +46,7 @@ export function tracker() {
   const rounds=board.history
   const weather=[...Object.keys(weatherRows),'clear'].map(w=>{
     const active=w==='clear'?!board.weather.length:board.weather.includes(w)
-    return button('weather '+w,icon(w,21)+t('effect.'+w),'weatherBtn '+(active?'active':''),`aria-pressed="${active}" ${done?'disabled':''}`)
+    return button('weather '+w,abilityIcon(w)+t('effect.'+w),'weatherBtn '+(active?'active':''),`aria-pressed="${active}" ${done?'disabled':''}`)
   }).join('')
   main.innerHTML=`<div class="roundbar">
     ${button('undo',icon('undo',18)+t('undo'),'quiet',undo.length?'':'disabled')}
@@ -89,7 +92,7 @@ function editRow(p,r) {
     <input id="manual" required aria-label="${t('manual')}" type="number" inputmode="numeric" min="0" max="999" value="${row.manual}"></label>
     <p>${t('manualHint')}</p>${controls('manual '+p+' '+r,'save')}
     <h3>${t('cardPoints')} · ${t('pts',{n:total-row.manual})}</h3>
-    ${row.ids.map((id,i)=>`<div class="placed"><span>${esc(name(id))}</span><b>${byId[id].strength} → ${values[i]}</b>${button('remove '+p+' '+r+' '+i,t('remove'),'plain')}</div>`).join('')||`<p>${t('noUnits')}</p>`}
+    ${row.ids.map((id,i)=>`<div class="placed">${cardMarks(byId[id],true)}<span>${esc(name(id))}</span><b>${byId[id].strength} → ${values[i]}</b>${button('remove '+p+' '+r+' '+i,t('remove'),'plain')}</div>`).join('')||`<p>${t('noUnits')}</p>`}
     ${row.brew?button('brew '+p+' '+r,t('effect.brew')+' · '+t('remove'),'plain'):''}
     ${button('pick '+p+' '+r,icon('add')+t('add'),'addcard')}`)
   const input=modal.querySelector('#manual')
@@ -116,6 +119,7 @@ function weather(w,toggle) {
   const next=w==='clear'?[]:board.weather.includes(w) ?
     (toggle?board.weather.filter(v=>v!==w):board.weather) : [...board.weather,w]
   const manual=board.players.some(player=>player.rows.some((row,r)=>row.manual && isCold(next,r)!==isCold(board.weather,r)))
+  if(next.length!==board.weather.length)sound(next.length<board.weather.length?'clear':effectSound(w))
   change(()=>board.weather=next,manual?t('onlyManual'):'')
 }
 function place(id,chosen) {
@@ -136,7 +140,7 @@ function place(id,chosen) {
   const choices=special?lanes:c.lanes
   const dest=chosen??r??(choices.length===1?choices[0]:undefined)
   if(dest===undefined) {
-    openModal(name(id),`<p>${t('pickRow')}</p>${choices.map(k=>button('put '+id+' '+k,icon(rowIcons[k])+lane(k),'item')).join('')}`)
+    openModal(name(id),`<p>${t('pickRow')}</p>${choices.map(k=>button('put '+id+' '+k,rowIcon(k)+lane(k),'item')).join('')}`)
     return
   }
   const holder=has(c,'spy')?1-p:p
@@ -153,6 +157,7 @@ function place(id,chosen) {
     }
     transform(row)
   },row.manual && e==='horn'?t('onlyManual'):message)
+  sound(...cardSounds(id,dest,row.brew))
 }
 function confirmRound() {
   const {winner,totals}=verdict(board)
@@ -197,7 +202,7 @@ export function trackerAction(action,x,y,z) {
       board.players[p].faction=modal.querySelector('#faction').value
       board.players[p].leader=modal.querySelector('#leader').value
     }); break
-    case 'quick': change(()=>row.ids.push('@'+z)); break
+    case 'quick': change(()=>row.ids.push('@'+z));sound('ui_card_bank');break
     case 'plus': change(()=>row.manual++); break
     case 'minus': change(()=>row.manual--); break
     case 'edit': editRow(p,r); break
@@ -209,16 +214,18 @@ export function trackerAction(action,x,y,z) {
     }
     case 'remove': case 'decoy':
       change(()=>row.ids.splice(+z,1))
+      sound(action==='decoy'?'decoy':'discard')
       if(action==='remove') editRow(p,r)
       break
-    case 'horn': change(()=>row.horn=!row.horn,row.manual?t('onlyManual'):''); break
-    case 'brew': change(()=>row.brew=false,t('transformed')); break
+    case 'horn': sound(row.horn?'discard':'horn');change(()=>row.horn=!row.horn,row.manual?t('onlyManual'):''); break
+    case 'brew': sound('discard');change(()=>row.brew=false,t('transformed')); break
     case 'pick': pick(p,r); break
     case 'put': place(x,r); break
     case 'weather': weather(x,true); break
     case 'burn': {
       const targets=burnTargets(board)
       change(()=>burn(board,targets),t('burnt',{n:targets.length}))
+      sound('scorch')
       break
     }
     case 'end': confirmRound(); break

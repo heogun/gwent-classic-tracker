@@ -1,4 +1,4 @@
-The card JPGs under docs/img/lg and docs/img/sm were supplied by the repository owner from Gwent Classic. Artwork belongs to its respective rights holders, including CD PROJEKT RED. This is an unofficial fan project.
+Card JPGs (docs/img/lg and docs/img/sm), sound effects (docs/sfx), UI SVGs (docs/svg), and ability and row icons (docs/assets/icons) were supplied by the repository owner from Gwent Classic. Artwork belongs to its respective rights holders, including CD PROJEKT RED. This is an unofficial fan project.
 
 Portions of rng.js and i18n.js from Gwent Classic (Arun Sundaram) and contributors to Wanesia/gwent-classic-multiplayer.
 https://github.com/Wanesia/gwent-classic-multiplayer
