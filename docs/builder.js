@@ -3,7 +3,7 @@ import {byId,groups,copies,factions,pools} from './core/board.js'
 import {starter,counts,valid,draft} from './core/deck.js'
 import {RNG} from './lib/rng.js'
 import {icon,crest} from './icons.js'
-import {art,assignArt} from './art.js'
+import {art,assignArt,artStatus,clearArt} from './art.js'
 import {main,modal,esc,button,controls,openModal,read,save,toast,name,options,matchText,searchField,typeLine,effect,fname} from './ui.js'
 
 export function savedDeck(f) {
@@ -49,7 +49,7 @@ function list() {
 export function builder(invite) {
   const f=deck.faction
   main.innerHTML=`${invite?`<div class="joincall">${t('joinPrompt',{code:invite})}${button('friend',t('join'),'primary')}</div>`:''}
-  <section class="deckhero ${f==='MON'||f==='NIL'?'dusk':''}">
+  <section class="deckhero" data-faction="${f}">
     <div class="decksummary">
       ${button('factions',crest(f)+`<h1>${fname(f)}</h1>`+icon('chevron',22),'deckname')}
       <p>${t('perk.'+f)}</p><div class="readout"></div>
@@ -76,6 +76,45 @@ function update(next){
   query=filter=''
   modal.close()
 }
+function artDialog(invite) {
+  const status=artStatus()
+  const total=groups.reduce((n,c)=>n+copies[c.id].length,0)
+  const directory='webkitdirectory' in document.createElement('input')
+  openModal(t('useImages'),`<div class="artsummary">${icon('image',20)}${t('artCount',{...status,total})}</div>
+    <p>${t('filesGuide')}</p>
+    <div class="artcontrols">
+      ${directory?`<button type="button" class="primary" data-pick="art-folder">${t('artFolder')}</button>
+        <input type="file" id="art-folder" webkitdirectory multiple hidden>`:''}
+      <button type="button" class="${directory?'plain':'primary'}" data-pick="art-input">${t('artFiles')}</button>
+      <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" id="art-input" hidden>
+    </div>
+    <p class="artnote" role="status">${t('artPrivacy')}</p>
+    ${status.saved?button('clearImages',t('artClear'),'quiet full'):''}`)
+  const note=modal.querySelector('.artnote')
+  const picks=modal.querySelectorAll('[data-pick]')
+  for(const pick of picks) {
+    const input=modal.querySelector('#'+pick.dataset.pick)
+    pick.onclick=()=>input.click()
+    input.onchange=async()=>{
+      if(!input.files.length)return
+      picks.forEach(b=>b.disabled=true)
+      note.textContent=t('artLoading')
+      const result=await assignArt(input.files,(n,total)=>{
+        note.textContent=t('artLoading')+' '+n+' / '+total
+      })
+      if(!result.matched){
+        note.textContent=t('artNone')
+        picks.forEach(b=>b.disabled=false)
+        input.value=''
+        return
+      }
+      if(note.isConnected)modal.close()
+      if(main.querySelector('.decktools'))builder(invite)
+      toast(!result.persistent?t('artTemp'):result.skipped?t('artPartial',result):t('loaded',result))
+    }
+  }
+}
+
 export function editDeck(action,arg,invite) {
   switch(action) {
     case 'tab': tab=arg;break
@@ -99,15 +138,14 @@ export function editDeck(action,arg,invite) {
       return openModal(t('changeLeader'),pools[deck.faction].filter(c=>c.type==='leader').map(c=>button('lead '+c.id,
         art(c.id)+`<span>${esc(name(c.id))}<small>${esc(effect(c.id))}</small></span>`+(deck.leader===c.id?icon('tick'):''),'item')).join(''))
     case 'lead': update({...deck,leader:arg});break
-    case 'images':
-      openModal(t('useImages'),`<p>${t('filesGuide')}</p><input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" id="art-input">`)
-      modal.querySelector('input').onchange=async e=>{
-        const n=await assignArt(e.target.files)
-        modal.close()
-        if(main.classList.contains('play'))builder(invite)
-        toast(t('loaded',{n}))
-      }
-      return
+    case 'images':return artDialog(invite)
+    case 'clearImages':return openModal(t('useImages'),`<p>${t('artConfirm')}</p>${controls('forgetImages')}`)
+    case 'forgetImages':
+      modal.close()
+      return clearArt().then(ok=>{
+        if(main.querySelector('.decktools'))builder(invite)
+        toast(t(ok?'artCleared':'artClearFail'))
+      })
     default:return
   }
   builder(invite)

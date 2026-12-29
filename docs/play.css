@@ -1,17 +1,23 @@
 
 nav{gap:18px}
 nav a{padding:0 8px}
-.art{display:block;flex:none;width:48px;aspect-ratio:1;border-radius:6px;background-image:url(./assets/suits.webp);background-repeat:no-repeat;background-size:404% 404%;box-shadow:inset 0 0 0 1px #ecd5a13a}
-.art.custom{background-size:cover;background-position:center}
+.art{position:relative;overflow:hidden;display:block;flex:none;width:48px;aspect-ratio:1;border-radius:6px;background-image:url(./assets/suits.webp);background-repeat:no-repeat;background-size:404% 404%;box-shadow:inset 0 0 0 1px #ecd5a13a}
+.art img{position:absolute;inset:0;object-fit:cover;object-position:50% 22%;width:100%;height:100%}
+.fullart{display:block;margin:16px auto;max-width:100%;max-height:min(42vh,420px);border-radius:8px;box-shadow:0 0 0 1px #e4bd7745}
+.item>.art{width:40px}
+.artsummary{background:#2b261f;border:1px solid #695230;color:var(--gold);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.artcontrols{display:flex;gap:10px;margin:18px 0 12px}
+.artcontrols button{flex:1}
+.artnote{font-size:13px}
+@media(max-width:400px){.item>.art{width:32px}.artcontrols button{padding:0 6px}}
 .full{width:100%}
 .sources{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .sources .selected{color:var(--gold);border-color:#907044;background:#332b20}
 .difference{display:flex;align-items:center;flex-wrap:wrap;gap:5px;justify-content:space-between}
 @media(max-width:700px){.sources{display:grid;grid-template-columns:1fr 1fr}.sources button{font-size:12px}}
-.deckhero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px;padding:30px 36px;min-height:230px;border-radius:15px;border:1px solid #465268;overflow:hidden;background:#151c24}
+.deckhero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px;padding:30px 36px;min-height:230px;border-radius:15px;border:1px solid var(--edgecolor);overflow:hidden;background:var(--softbg)}
 .deckhero:before,.deckhero:after{content:"";position:absolute;z-index:-1;inset:0}
-.deckhero:before{background:url(./assets/landscapes.webp) right top/100% auto no-repeat}
-.deckhero.dusk:before{background-position:right bottom}
+.deckhero:before{background:var(--landscape) 74% var(--position)/max(100%,705px) auto no-repeat}
 .deckhero:after{background:linear-gradient(90deg,#0c111ad9,transparent 75%,#10131850),linear-gradient(0deg,#0b1019b0,transparent 76%)}
 .deckname{font-size:32px;gap:14px;justify-content:flex-start;color:#fff8e9;text-shadow:0 2px 6px #0007}
 .deckname h1{font-size:1em}
@@ -75,7 +81,10 @@ nav a{padding:0 8px}
 .battlebar{height:62px}
 .battlebar b,.turnbar strong{font-size:17px;color:#f2d49a}
 .battle{border:1px solid #4a4640;border-radius:12px;background:#17181b;overflow:hidden}
-.commander{gap:14px;background:linear-gradient(90deg,var(--shade),#15161c);min-height:65px;padding:4px 16px;flex-wrap:wrap}
+.commander{gap:14px;min-height:65px;padding:4px 16px;flex-wrap:wrap;text-shadow:0 1px 4px #000;
+  background:linear-gradient(90deg,var(--shade) max(0px,100% - 610px),#1012178f 65%,#101217b8),
+    var(--landscape) right var(--battle-focus)/min(100%,610px) auto no-repeat,var(--shade)}
+.commander button{text-shadow:inherit}
 .commander strong{font:700 32px/1 var(--serif);color:var(--bright)}
 .identity{gap:9px}
 .identity .crest{width:26px}
@@ -158,9 +167,8 @@ nav a{padding:0 8px}
   nav a{font-size:13px;padding:0;gap:4px}
   nav a:last-child{flex:1.1}
   .deckhero{display:block;padding:18px;margin-top:14px;min-height:0}
-  .deckhero:before{background-size:max(135%,735px) auto;background-position:83% top}
-  .deckhero.dusk:before{background-position:83% bottom}
-  .deckhero:after{background:linear-gradient(90deg,#0c111bc9,transparent),linear-gradient(0deg,#0c101ad1,transparent)}
+  .deckhero:before{background-size:max(135%,735px) auto;background-position:var(--mobile-focus,72%) var(--position)}
+  .deckhero:after{background:linear-gradient(90deg,#0c111bd9,transparent 96%),linear-gradient(0deg,#0c101ac9,transparent 82%)}
   .deckname{font-size:23px;gap:10px}
   .deckname .crest{width:32px}
   .decksummary p{font-size:13px;color:#f3f0ef;margin:8px 0 12px;text-shadow:0 1px 3px #000}

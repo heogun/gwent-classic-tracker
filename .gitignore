@@ -4,3 +4,16 @@ node_modules/
 .DS_Store
 results/
 /stats.json
+
+# Local assets supplied separately by the player
+/img/
+/sfx/
+/svg/
+/docs/img/*
+!/docs/img/catalog.json
+!/docs/img/lg/
+!/docs/img/sm/
+/docs/img/lg/*
+/docs/img/sm/*
+!/docs/img/lg/.gitkeep
+!/docs/img/sm/.gitkeep

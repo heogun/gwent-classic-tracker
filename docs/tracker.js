@@ -14,7 +14,8 @@ function playerPanel(p,s) {
   const lock=board.finished?'disabled':''
   const head=`<div class="scene">
     ${button('config '+p,crest(player.faction)+'<b>'+who(p)+'</b>'+icon('chevron',18),'faction',lock)}
-    <div class="gems" role="img" aria-label="${t('life',{n:player.gems})}">${gem(player.gems>=1)}${gem(player.gems===2)}</div>
+    <div class="gems" role="img" aria-label="${t('life',{n:player.gems})}">${gem(player.gems>=1)}${gem(player.gems===2)}
+      ${player.faction===board.players[1-p].faction?`<span class="seat-label">${identity(p)}</span>`:''}</div>
     <div class="total" aria-label="${t('total',{n:s.total})}">${s.total}</div>
     ${player.leader?`<small class="leader">${esc(name(player.leader))}</small>`:''}
   </div>`
@@ -34,7 +35,7 @@ function playerPanel(p,s) {
       </div>
     </div>`
   }).join('')
-  return `<section class="player p${p}" aria-label="${t('player',{n:p+1})}">${head}<div class="rows">${rows}
+  return `<section class="player p${p}" data-faction="${esc(player.faction)}" aria-label="${t('player',{n:p+1})}">${head}<div class="rows">${rows}
     ${button('pick '+p,icon('add')+t('add'),'addcard',lock)}</div></section>`
 }
 export function tracker() {

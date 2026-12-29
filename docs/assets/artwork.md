@@ -7,6 +7,16 @@ UPPER HALF, blue: sweeping blue hour panoramic alpine hills & lake, a majestic d
 LOWER HALF, red: a haunted crimson panorama of ragged craggy peaks, a prominent jagged dark black broken volcanic mountain with a pointed peak at 76% width, a big glowing blood red sun setting just behind the crags at the right, a few bats in the sky, smoke, a gnarled dead tree on the far right edge. Scarlet, warm rust and deep black crimson. Left 45% quiet dark negative space.
 Keep both compositions legible at small scale and use the same horizon in each strip. Each strip should have its focus on the RIGHT THIRD. Beautiful moody high contrast light, exquisite detail.
 
+## 진영별 배경
+
+덱 구성, 대전, 점수판에 같은 배경을 사용합니다. 기존 `landscapes.webp`의 위쪽 파란 성은 북부 왕국들, 아래쪽 붉은 봉우리는 괴물에 고정했습니다. 아래 세 장은 내장 ImageGen 도구로 각각 생성해 WebP로 저장했습니다.
+
+| 진영 | 그림 | 장면 |
+| --- | --- | --- |
+| 닐프가드 제국 | [nil.webp](nil.webp) | 황금빛 태양을 등진 제국의 수도와 검은 깃발 |
+| 스코이아'텔 | [sco.webp](sco.webp) | 녹음 속의 석조 아치와 숲의 폭포 |
+| 스켈리게 | [ske.webp](ske.webp) | 보랏빛 폭풍을 헤치는 긴 배와 바위섬 |
+
 ## 카드 종류와 효과별 그림
 
 내장 ImageGen 도구로 만든 `suits.webp`의 생성 프롬프트입니다.

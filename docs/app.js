@@ -1,3 +1,4 @@
+import {initArt} from './art.js'
 import {t} from './lib/i18n.js'
 import {button,modal,main,detail,guide} from './ui.js'
 import {icon} from './icons.js'
@@ -22,6 +23,7 @@ function renderPage() {
   pages[page]()
   window.scrollTo(0,0)
 }
+await initArt()
 window.addEventListener('hashchange',renderPage)
 document.addEventListener('click',e=>{
   if(e.target===modal) {

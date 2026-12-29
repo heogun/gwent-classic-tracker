@@ -92,7 +92,7 @@ function result(){
 }
 function commander(p,s){
   const a=v.players[p]
-  return `<div class="commander p${p===seat?0:1}">
+  return `<div class="commander p${p===seat?0:1}" data-faction="${esc(a.faction)}">
     <div class="identity">${crest(a.faction)}<b>${t(p===seat?'you':'opponent')} · ${fname(a.faction)}</b>
     <span class="gems">${gem(a.gems>=1)}${gem(a.gems===2)}</span></div>
     <strong>${s.total}</strong>${a.passed?`<span class="gold">${t('passed')}</span>`:''}
@@ -101,12 +101,12 @@ function commander(p,s){
     ${button('chief '+p,icon('flag',16)+`<span>${idName(a.leader)}</span>`,'chief '+(a.spent?'spent':''))}</div>`
 }
 function ranks(p,s) {
-  return `<section class="ranks p${p===seat?0:1}">${(p===seat?lanes:[2,1,0]).map(r=>{
+  return `<section class="ranks p${p===seat?0:1}" data-faction="${esc(v.players[p].faction)}">${(p===seat?lanes:[2,1,0]).map(r=>{
     const row=v.players[p].rows[r],line=s.rows[r]
     return `<div class="rank ${isCold(v.weather,r)?'chill':''}"><div class="rankname">${icon(rowIcons[r],20)}
       <span>${lane(r)}</span><b>${line.total}</b></div><div class="rankCards">
       ${row.horn?icon('horn'):''}${row.brew?icon('fire'):''}
-      ${row.ids.map((id,j)=>button('detail '+byId[id].group,art(id)+`<span>${idName(id)}</span><b>${line.values[j]}</b>`,'mini')).join('')}</div></div>`
+      ${row.ids.map((id,j)=>button('detail '+id,art(id)+`<span>${idName(id)}</span><b>${line.values[j]}</b>`,'mini')).join('')}</div></div>`
   }).join('')}</section>`
 }
 function hand(a,can) {
@@ -200,7 +200,7 @@ export function playAction(action,arg) {
     case 'log':return history()
     case 'grave':case 'scout':{
       const list=action==='grave'?v.players[+arg].grave:v.players[seat].scouted
-      return openModal(t(action==='grave'?'grave':'scouted'),list.map(id=>button('detail '+byId[id].group,portrait(id)+idName(id),'item')).join('')||t('nothing'))
+      return openModal(t(action==='grave'?'grave':'scouted'),list.map(id=>button('detail '+id,portrait(id)+idName(id),'item')).join('')||t('nothing'))
     }
     case 'pass':return openModal(t('pass'),`<p>${t('passAsk')}</p>${controls('move '+arg,'pass')}`)
     case 'move':{

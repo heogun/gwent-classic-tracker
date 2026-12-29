@@ -70,13 +70,14 @@ export function badge(c) {
 export function cardItem(c,pick=false,starter=false) {
   const count=copies[c.id].filter(x=>!starter || x.starter).length
   const e=effect(c.id).split(' / ')[0]
-  return button((pick?'put':'detail')+' '+c.id,`${badge(c)}<span class="itemtext"><b>${esc(name(c.id))}</b><small>${pick?typeLine(c):fname(c.faction)+' · '+c.id}${count>1?' ×'+count:''}</small></span>
+  return button((pick?'put':'detail')+' '+c.id,`${art(c.id,{optional:true})}${badge(c)}<span class="itemtext"><b>${esc(name(c.id))}</b><small>${pick?typeLine(c):fname(c.faction)+' · '+c.id}${count>1?' ×'+count:''}</small></span>
     ${pick?(e!=='-'&&e.length<10?`<span class="tag">${e}</span>`:''):crest(c.faction)}${icon(pick?'plus':'right',16)}`,'item')
 }
 export function detail(id,extra='') {
   const c=byId[id]
-  openModal(name(id),`<div class="item detail">${art(id)}${badge(c)}<div>${fname(c.faction)}<small>${typeLine(c)}</small></div>${crest(c.faction)}</div>
-    ${effect(id)!=='-'?`<p class="ability">${esc(effect(id))}</p>`:''}<p>${rulesFor(id)}</p>${extra}
+  const image=art(id,{large:true,optional:true})
+  openModal(name(id),`<div class="item detail">${image?'':art(id)}${badge(c)}<div>${fname(c.faction)}<small>${typeLine(c)}</small></div>${crest(c.faction)}</div>
+    ${image}${effect(id)!=='-'?`<p class="ability">${esc(effect(id))}</p>`:''}<p>${rulesFor(id)}</p>${extra}
     <p class="flavor">${esc(t('cards.'+id+'.flavor'))}</p>
-    <div class="ids">${copies[id].map(x=>`<div>${x.id}${x.starter?' · '+t('starter'):''}${x.side?' · '+t('side'):''}</div>`).join('')}</div>`)
+    <div class="ids">${copies[c.group].map(x=>`<div>${x.id}${x.starter?' · '+t('starter'):''}${x.side?' · '+t('side'):''}</div>`).join('')}</div>`)
 }
