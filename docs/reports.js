@@ -1,6 +1,6 @@
-import {interval} from './core/sim.js'
-import {savedDeck} from './builder.js'
-import {valid} from './core/deck.js'
+import {interval,cardMetrics,historyKey} from './core/sim.js'
+import {savedDeck,rules,ruleSwitch} from './builder.js'
+import {valid,rulesets} from './core/deck.js'
 import {t} from './lib/i18n.js'
 import {groups, copies, byId, factions} from './core/board.js'
 import {icon,crest} from './icons.js'
@@ -35,23 +35,32 @@ export function catalog() {
 const cols=['pickRate','winRate','playRate','usedRate','picks','uses']
 const state={q:'',f:'',type:'',sort:'winRate',dir:-1}
 const percent=value=>value==null?'—':(value*100).toFixed(1)+'%'
-let saved=read('report2',null), baseline, report=saved, job, progress=0, settings
-let source=saved?'local':'sample'
+const savedKey=key=>key==='classic'?'report2':'report2-advanced'
+const saved=Object.fromEntries(rulesets.map(key=>[key,read(savedKey(key),null)]))
+const baselines={}
+let selected=read('statsRules',null)
+let report,job,progress=0,settings,revision=0,legacy=false
+let source
+function setStatsRules(key) {
+  if(!rulesets.includes(key))return
+  selected=key
+  save('statsRules',selected)
+  legacy=false
+  if(source==='local'&&!saved[selected])source='sample'
+}
 const human=()=>source==='versusBot'||source==='versusPeer'
 function confidence(m){
   return interval(m.wins,m.picks)?.map(percent).join(' – ')??'—'
 }
 function chooseReport(k){
   source=k
+  legacy=false
   state.q=state.type=state.f=''
   statistics()
 }
 const showStats=()=>main.classList.contains('stats')
 function metrics(c) {
-  const {picked=0,won=0,used=0,usedWon=0}=report.cards[c.id]||{}
-  const n=report.factions[c.faction]?.n||0
-  return {id:c.id,f:c.faction,pickRate:n?picked/n:null,winRate:picked?won/picked:null,playRate:picked?used/picked:null,
-    usedRate:used?usedWon/used:null,picks:picked,uses:used,wins:won,usedWon,n}
+  return cardMetrics(report,c)
 }
 function rows() {
   return groups.filter(c=>!c.side && (!state.f || c.faction===state.f) && (!state.type || c.type===state.type) && matchText(c,state.q))
@@ -73,27 +82,37 @@ function table() {
 }
 function progressBar() {
   if (!showStats() || !main.querySelector('#progress')) return
-  main.querySelector('#progress').innerHTML=job?`<div class="progress"><span>${t('running',{now:num(progress),n:num(settings.count)})}</span>
+  main.querySelector('#progress').innerHTML=job?`<div class="progress"><span>${t(settings.rules)} · ${t('running',{now:num(progress),n:num(settings.count)})}</span>
     <progress max="${settings.count}" value="${progress}"></progress>${button('stop',t('stop'),'plain')}</div>`:''
 }
 export async function statistics() {
-  if(!baseline) {
-    main.innerHTML='<h1>'+t('stats')+' …</h1>'
-    try {
-      const res=await fetch('./data/report.json?v=2')
-      if(!res.ok) throw Error()
-      baseline=await res.json()
-      report??=baseline
-    } catch {
-      if(!saved) { main.innerHTML=`<p>${t('failed')}</p>${button('retry',t('stats'),'plain')}`; return }
-    }
-    if(!showStats()) return
-  }
-  if(human()) report=read(source==='versusBot'?'duel-bot':'duel-friend',null)
-  else report=source==='local'?saved:baseline
+  if(!rulesets.includes(selected))selected=rules
+  source??=saved[selected]?'local':'sample'
+  const request=++revision,rule=selected
+  const older=human()?read(historyKey(source),null):null
   const title=`<div class="sectiontitle"><h1>${t('lab')}</h1>${button('setup',icon('begin',17)+t('run'),'primary',job?'disabled':'')}</div>
-    <div id="progress"></div><div class="sources">${['sample',...(saved?['local']:[]),'versusBot','versusPeer'].map(k=>
-      button('source '+k,t(k),'plain '+(source===k?'selected':''),`aria-pressed="${source===k}"`)).join('')}</div>`
+    ${ruleSwitch(legacy?'':rule,'statsRules')}
+    <div id="progress"></div><div class="sources">${['sample',...(saved[rule]?['local']:[]),'versusBot','versusPeer'].map(k=>
+      button('source '+k,t(k),'plain '+(source===k?'selected':''),`aria-pressed="${source===k}"`)).join('')}</div>
+    ${older?button('legacy',t(legacy?'backRules':'legacy'),'quiet'):''}`
+  if(source==='sample'&&!baselines[rule]) {
+    main.innerHTML=title+'<p>'+t('stats')+' …</p>'
+    progressBar()
+    try {
+      const path=rule==='advanced'?'report-advanced.json':'report.json'
+      const res=await fetch('./data/'+path+'?v=3')
+      if(!res.ok)throw Error()
+      const data=await res.json()
+      if((data.rules??'classic')!==rule)throw Error('Rules mismatch')
+      baselines[rule]=data
+    } catch {
+      if(request===revision&&showStats())main.innerHTML=title+`<p>${t('failed')}</p>${button('retry',t('stats'),'plain')}`
+      return
+    }
+    if(request!==revision||!showStats())return
+  }
+  if(human())report=legacy?older:read(historyKey(source,rule),null)
+  else report=source==='local'?saved[rule]:baselines[rule]
   if(!report){
     main.innerHTML=title+`<div class="waitroom"><h2>${t('noGames')}</h2><p>${t('humanHelp')}</p><a href="#play">${t('play')}</a></div>`
     progressBar()
@@ -101,8 +120,9 @@ export async function statistics() {
   }
   const {games,draws,seed,mode,first,second}=report
   const match=first || second?' · '+(first?fname(first):t('random'))+' × '+(second?fname(second):t('random')):''
-  main.innerHTML=title+`<div class="reportmeta"><span>${human()?t('humanHelp'):t('estimate')+' · '+t(mode)+match}<br>${t(human()?'summaryHuman':'summary',{n:num(games),draws:num(draws),seed})}</span>
-      ${button('method',icon('info',17)+t('method'),'quiet')}</div>
+  main.innerHTML=title+`<div class="reportmeta"><span><b>${t(legacy?'legacy':rule)}</b> · ${human()?t('humanHelp'):t('estimate')+' · '+t(mode==='starter'&&rule==='advanced'?'advancedStarter':mode)+match}<br>${t(human()?'summaryHuman':'summary',{n:num(games),draws:num(draws),seed})}</span>
+      ${button('method',icon('info',17)+t('method'),'quiet')}
+      ${source==='sample'?`<a href="./data/card-comparison.csv" class="compare" download>${icon('down',16)}${t('compareRules')}</a>`:''}</div>
     <div class="facgrid">${factions.map(f=>{
       const x=report.factions[f]
       return button('filter '+f,`${crest(f)}<span>${fname(f)}<small>${x?t('games',{n:num(x.n)}):t('noData')}</small></span>
@@ -128,7 +148,8 @@ function setup() {
     <label>${t('policy')}<select name="mode">${options(['draft','starter','versusSaved'],report?.mode||'draft',t)}</select></label>
     <label>${t('ours')}<select name="first">${factionOptions(report?.first||'','random')}</select></label>
     <label>${t('theirs')}<select name="second">${factionOptions(report?.second||'','random')}</select></label>
-    </div><label>${t('seed')}<input type="number" inputmode="numeric" name="seed" required min="0" max="4294967295" value="${report?.seed??20261229}"></label>
+    <label>${t('rulesTitle')}<select name="rules">${options(rulesets,selected,t)}</select></label>
+    <label>${t('seed')}<input type="number" inputmode="numeric" name="seed" required min="0" max="4294967295" value="${report?.seed??20261229}"></label></div>
     <p id="sim-advice">${t('statsInfo.3.1')}</p><button class="primary">${icon('begin',16)}${t('run')}</button></form>`)
   const form=modal.querySelector('#sim')
   function updateMode() {
@@ -136,31 +157,40 @@ function setup() {
     const select=form.elements.first
     select.options[0].disabled=own
     if(own && !select.value) select.value=read('faction','NOR')
-    modal.querySelector('#sim-advice').textContent=own?t('analysisHint'):t('statsInfo.3.1')
+    const advanced=form.elements.rules.value==='advanced'
+    form.elements.mode.querySelector('[value="starter"]').textContent=t(advanced?'advancedStarter':'starter')
+    modal.querySelector('#sim-advice').textContent=(own?t('analysisHint'):t('statsInfo.3.1'))+(advanced?' '+t('advancedGuide'):'')
   }
-  form.elements.mode.onchange=updateMode
+  form.elements.rules.onchange=form.elements.mode.onchange=updateMode
   updateMode()
   form.onsubmit=e=>{
     e.preventDefault()
     const data=Object.fromEntries(new FormData(e.target))
     settings={...data,seed:+data.seed,count:+data.count}
     if(data.mode==='versusSaved') {
-      settings.custom=savedDeck(data.first)
-      if(!valid(settings.custom)||data.first===data.second){
-        modal.querySelector('#sim-advice').textContent=t(!valid(settings.custom)?'deckError':'otherFaction')
+      settings.custom=savedDeck(data.first,data.rules)
+      const ok=valid(settings.custom,false,data.rules)
+      if(!ok||data.first===data.second){
+        modal.querySelector('#sim-advice').textContent=t(!ok?(data.rules==='advanced'?'advancedError':'deckError'):'otherFaction')
         return
       }
     }
+    setStatsRules(settings.rules)
     progress=0
     modal.close()
     try {
       job=new Worker(new URL('./core/worker.js',import.meta.url),{type:'module'})
       job.onmessage=({data})=>{
         if(!data.report) { progress=data.games;progressBar();return }
-        saved=report=data.report
-        save('report2',report)
-        source='local'
-        state.f=state.q=state.type=''
+        const result=data.report
+        if(result.rules!==settings.rules){stop();toast(t('failed'));return}
+        saved[result.rules]=result
+        save(savedKey(result.rules),result)
+        if(selected===result.rules){
+          source='local'
+          legacy=false
+          state.f=state.q=state.type=''
+        }
         stop()
         toast(t('newData'))
       }
@@ -176,12 +206,12 @@ function stop() {
   if(showStats()) statistics()
 }
 function exportCSV() {
-  const fields=['id',t('select'),t('cardName'),t('matches'),...cols.map(k=>t(k)),t('wins'),t('usedWins'),t('uncertainty'),t('seed'),t('policy')]
-  const data=rows().map(m=>[m.id,fname(m.f),name(m.id),m.n,...cols.map(k=>k.endsWith('Rate')?percent(m[k]):m[k]),m.wins,m.usedWon,confidence(m),report.seed,t(report.mode)])
+  const fields=['id',t('select'),t('cardName'),t('matches'),...cols.map(k=>t(k)),t('wins'),t('usedWins'),t('uncertainty'),t('seed'),t('policy'),t('rulesTitle')]
+  const data=rows().map(m=>[m.id,fname(m.f),name(m.id),m.n,...cols.map(k=>k.endsWith('Rate')?percent(m[k]):m[k]),m.wins,m.usedWon,confidence(m),report.seed,t(report.mode),t(legacy?'legacy':selected)])
   const lines=[fields,...data].map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
-  link.download='gwent-'+report.games+'-'+report.seed+'.csv'
+  link.download='gwent-'+(legacy?'legacy':selected)+'-'+report.games+'-'+report.seed+'.csv'
   document.body.append(link)
   link.click()
   link.remove()
@@ -189,6 +219,8 @@ function exportCSV() {
 }
 export function statsAction(action,arg) {
   switch(action) {
+    case 'statsRules':setStatsRules(arg);statistics();break
+    case 'legacy':legacy=!legacy;statistics();break
     case 'retry': statistics();break
     case 'source':chooseReport(arg);break
     case 'setup': setup();break
@@ -199,7 +231,7 @@ export function statsAction(action,arg) {
       const m=metrics(byId[arg])
       const rest=m.n-m.picks
       const delta=rest && m.picks ? 100*(m.winRate-(report.factions[m.f].wins-m.wins)/rest) : null
-      detail(arg,`<div class="breakdown">${cols.map(k=>`<div>${t(k)}<b>${value(m,k)}</b></div>`).join('')}</div>
+      detail(arg,`<h3>${t(legacy?'legacy':selected)} · ${t(source)}</h3><div class="breakdown">${cols.map(k=>`<div>${t(k)}<b>${value(m,k)}</b></div>`).join('')}</div>
         <div class="difference">${t('uncertainty')}<b>${confidence(m)}</b></div><div class="difference">${t('delta')}<b>${delta===null?'—':(delta>0?'+':'')+delta.toFixed(1)+'%p'}</b></div>
         <p>${t('wins')} ${num(m.wins)} / ${num(m.picks)} · ${t('usedRate')} ${num(m.usedWon)} / ${num(m.uses)}</p>`)
       break

@@ -40,7 +40,24 @@ nav a{padding:0 8px}
 .rulebar>div{display:flex;gap:2px;border-radius:10px;background:#101113;border:1px solid var(--edge);padding:3px}
 .rulebar button{min-width:92px;min-height:38px;font-size:14px;color:#c4c3c0;padding:0 14px}
 .rulebar button[aria-pressed=true]{color:#ffdda0;background:#362d20;border-color:#836337}
-.rulebar+.deckhero{margin-top:0}
+.stats .compare{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500}
+.stats .rulebar{justify-content:flex-start;gap:16px}
+@media(max-width:700px){
+  .stats .rulebar{justify-content:space-between}
+  .stats .reportmeta{margin:8px 0;line-height:1.55}
+  .stats .facgrid{grid-template-columns:repeat(6,1fr)}
+  .stats .fac{grid-column:span 2}
+  .stats .fac:nth-child(n+4){grid-column:span 3}
+  .stats .sources:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+  .stats .sources button{padding:0 4px}
+}
+.deck-actions .rulebar{margin:0;gap:12px}
+.deck-actions .rulebar button{min-width:64px;padding:0 12px}
+.deck-actions .quiet,.rulebar button{white-space:nowrap}
+@media(max-width:970px){
+  .deck-actions .rulebar>b{display:none}
+  .deck-actions .rulebar button{font-size:13px;min-width:53px;padding:0 9px}
+}
 .deckhero[data-rules=advanced] .readout{display:grid;grid-template-columns:repeat(3,max-content);gap:8px 16px}
 .deckhero[data-rules=advanced] .readout span{border:none;padding:0;margin:0}
 .readout .invalid{color:#ffb4a4;text-decoration:underline;text-underline-offset:4px}
@@ -53,7 +70,7 @@ nav a{padding:0 8px}
   .deckhero[data-rules=advanced] .decksummary p{margin-bottom:12px}
   .battlebar b{text-align:center}
 }
-.deckhero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px;padding:30px 36px;min-height:230px;border-radius:15px;border:1px solid var(--edgecolor);overflow:hidden;background:var(--softbg)}
+.deckhero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:30px 36px;min-height:230px;border-radius:15px;border:1px solid var(--edgecolor);overflow:hidden;background:var(--softbg)}
 .deckhero:before,.deckhero:after{content:"";position:absolute;z-index:-1;inset:0}
 .deckhero:before{background:var(--landscape) 74% var(--position)/max(100%,705px) auto no-repeat}
 .deckhero:after{background:linear-gradient(90deg,#0c111ad9,transparent 75%,#10131850),linear-gradient(0deg,#0b1019b0,transparent 76%)}
@@ -100,8 +117,11 @@ nav a{padding:0 8px}
 .owned p{font-size:12px;margin:5px 0 12px}
 .rosters{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#484445 transparent}
 .roster{border-top:1px solid #fff1;gap:9px;padding:8px 0}
-.roster button:first-child{flex:1;justify-content:flex-start;text-align:left;font-size:13px}
-.roster b{font-size:13px;color:var(--soft);font-weight:400}
+.roster>button:first-child{flex:1;justify-content:flex-start;text-align:left;font-size:13px}
+.roster-count{display:flex;align-items:center;gap:3px;flex:none}
+.roster-count b{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center;min-width:30px}
+.roster-count .quantity:not(:disabled){background:#ffffff0b}
+.roster-count .quantity:disabled{opacity:.25}
 .roster .art,.choices .art{width:40px}
 .roster .quantity{border:none;background:none;width:34px;flex:none}
 .roster .portrait b,.choices .portrait b{width:19px;height:19px;font-size:12px}
@@ -214,7 +234,8 @@ nav a{padding:0 8px}
   .duelbuttons{width:100%;grid-template-columns:1fr 1fr;margin-top:18px}
   .duelbuttons button{height:46px;font-size:15px}
   .decktools{display:block;margin:12px 0 0;padding-bottom:0}
-  .decktools>div{display:grid;grid-template-columns:1fr 1fr;margin-top:4px;gap:8px}
+  .decktools>div{display:flex;justify-content:space-between;margin:8px 0;gap:8px}
+  .deck-actions .rulebar button{min-width:53px;padding:0 8px;min-height:40px}
   .decktools .quiet{font-size:12px;gap:4px}
   .leaderpick{font-size:15px;width:100%;justify-content:flex-start}
   .leaderpick svg{margin-left:auto}
@@ -238,7 +259,7 @@ nav a{padding:0 8px}
   .owned{position:static}
   .rosters{max-height:none;overflow:visible}
   .roster .quantity{width:46px}
-  .roster button:first-child{font-size:15px}
+  .roster>button:first-child{font-size:15px}
   .battlebar{height:52px}
   .battlebar b,.turnbar strong{font-size:14px}
   .battlebar button{font-size:12px}
@@ -278,7 +299,10 @@ nav a{padding:0 8px}
   nav a{font-size:12px}
   nav svg{width:14px}
   .decktools .quiet{font-size:11px}
-  .decktools>div{gap:6px}
+  .decktools>div{gap:4px}
+  .deck-actions .rulebar button{min-width:47px;padding:0 6px;font-size:12px}
+  .deck-actions>.quiet svg{display:none}
+  .roster-count .quantity{width:40px}
   .deckhero{padding:12px}
   .identity .crest{display:none}
   .identity b{font-size:11px}

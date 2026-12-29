@@ -6,7 +6,7 @@ import {sound,stopSounds} from './sound.js'
 import {valid,matchDraft,starter,musterTarget} from './core/deck.js'
 import {start,submit,execute,viewFor} from './core/duel.js'
 import {decide} from './core/strategy.js'
-import {emptyReport,record,picked} from './core/sim.js'
+import {emptyReport,record,picked,historyKey} from './core/sim.js'
 import {RNG} from './lib/rng.js'
 import {openRoom,codePattern} from './room.js'
 import {deck,savedDeck,builder,editDeck,portrait,rules,chooseRules,deckGuide} from './builder.js'
@@ -24,8 +24,10 @@ const idName=id=>esc(name(id))
 const cardText=id=>effect(id)==='-'?'':esc(effect(id))
 const moveBtn=(i,label,cls='plain')=>button('move '+i,label,cls)
 function recordSelf() {
-  const key=room?'duel-friend':'duel-bot'
-  const report=read(key,emptyReport({mode:room?'versusPeer':'versusBot',seed:0}))
+  const mode=room?'versusPeer':'versusBot'
+  const matchRules=v.rules??'classic'
+  const key=historyKey(mode,matchRules)
+  const report=read(key,emptyReport({mode,rules:matchRules,seed:0}))
   record(report,{history:v.history,winner:v.winner===-1?-1:Number(v.winner!==seat),
     players:[{faction:deck.faction,picks:picked(deck),used:new Set(v.players[seat].used)}]})
   save(key,report)
