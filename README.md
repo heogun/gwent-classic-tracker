@@ -24,24 +24,14 @@ GitHub Pages는 정적 파일을 제공합니다. 친구 대전을 선택할 때
 
 ### 카드 그림
 
-**원래 파일명을 그대로 사용하세요.** [Wanesia판](https://github.com/Wanesia/gwent-classic-multiplayer)과 [asundr판](https://github.com/asundr/gwent-classic)의 카드 이미지 이름을 한국어 실물판 카드 번호와 연결합니다.
+[GitHub Pages](https://heogun.github.io/gwent-classic-tracker/)와 로컬 실행 모두 처음부터 한국어 실물판 카드 436장에 그림이 표시됩니다. iPhone이나 iPad에서도 별도로 파일을 준비할 필요가 없습니다.
 
-- **이 PC에서 실행할 때**는 원본 `img` 폴더를 `README.md`와 같은 위치에 두세요. `node tools/serve.js`로 실행한 뒤 [로컬 화면](http://127.0.0.1:4173/)을 열거나 새로고침하면 자동으로 적용됩니다.
-- **GitHub Pages에서 접속할 때**는 **대전 → 이미지 불러오기 → 폴더 선택**에서 기기에 저장한 `img`를 고르세요. 폴더 선택이 지원되지 않으면 **파일 선택**으로 `lg` 안의 파일들을 한꺼번에 선택하세요. 이미지 불러오기 창에 연결된 카드 수가 표시됩니다.
-- **불러온 그림**은 해당 브라우저의 IndexedDB에 저장됩니다. 브라우저 저장이 제한된 환경에서는 현재 탭에서만 적용됩니다. **브라우저에 저장한 그림 지우기**를 눌러도 원본 파일은 유지됩니다. 이미지는 GitHub나 대전 상대에게 전송되지 않으므로 각 기기에서 따로 불러오세요.
+- [배포 목록](docs/img/catalog.json)에 작은 그림 [219개](docs/img/sm)와 큰 그림 [219개](docs/img/lg)가 들어 있습니다. 덱·전장·도감은 작은 그림을 사용하고, 카드 상세를 열면 큰 그림을 불러옵니다.
+- [파일명 대응표](docs/data/art-names.js)는 219개 이름을 285개 카드 그룹에 연결합니다. 중립 카드와 날씨는 진영별로 그림을 공유합니다. 여러 그림이 있는 사본은 카드 번호 순서로 배정됩니다.
+- **대전 → 이미지 불러오기**에서 원하는 그림으로 교체할 수 있습니다. 원본 `img` 폴더를 선택하거나 `NOR021.jpg`, `MON038-1_3.webp`처럼 카드 번호를 파일명으로 사용하세요. JPG, PNG, WebP, AVIF를 파일당 8 MiB까지 지원합니다.
+- 직접 불러온 그림은 해당 브라우저에서 우선 사용하며 서버나 친구에게 보내지 않습니다. 기기 저장이 제한된 환경에서는 해당 탭에서만 적용됩니다. **브라우저에 저장한 그림 지우기**를 누르면 배포된 기본 그림으로 돌아갑니다.
 
-```text
-gwent_classic/
-├── README.md
-├── img/
-│   ├── lg/neutral_ciri.jpg
-│   └── sm/neutral_ciri.jpg
-└── docs/
-```
-
-도감·덱·전장에서는 `sm`, 카드 상세에서는 `lg`를 우선 표시합니다. 둘 중 하나만 있어도 됩니다. [파일명 대응표](docs/data/art-names.js)는 219개 이름을 285개 카드 그룹, 사본 포함 436장에 연결합니다. 중립 카드와 날씨는 진영별로 같은 그림을 공유하고, 서로 다른 사본 그림은 카드 번호 순서로 적용합니다. asundr판에 없는 스켈리게 지휘관 3장처럼 대응 이미지가 없으면 [기본 삽화](docs/assets/artwork.md)를 사용합니다.
-
-직접 만든 그림도 `NOR021.jpg` 또는 `MON038-1_3.webp`처럼 카드 번호로 불러올 수 있습니다. 파일 선택은 JPG, PNG, WebP, AVIF 형식을 지원하며 파일당 최대 8 MiB입니다.
+로컬 서버는 `docs/img`에 포함된 파일 외에도 프로젝트 루트의 `img/lg`와 `img/sm`을 읽습니다. 루트의 `img`, `sfx`, `svg` 폴더는 Git에서 제외됩니다.
 
 ## 점수 기록
 
@@ -108,4 +98,4 @@ CLI 인자는 경기 수, 시드, 덱 방식, 두 진영, 출력 경로 순서�
 
 ## 참고와 출처
 
-[asundr/gwent-classic](https://github.com/asundr/gwent-classic)과 [Wanesia/gwent-classic-multiplayer](https://github.com/Wanesia/gwent-classic-multiplayer)를 비교했습니다. 후자의 결정적 난수 모듈과 언어 사전 등록·조회 코드를 기반으로 사용했습니다. [원본 라이선스와 고지](docs/lib/NOTICE.txt)를 함께 제공합니다. 대전과 덱 구성, 점수 입력, 통계 엔진은 실물판에 맞춰 별도로 구현했습니다. 배경은 [내장 이미지 생성 도구로 만든 풍경](docs/assets/artwork.md)입니다. 원작 게임의 일러스트와 음악은 포함하지 않습니다. 관련 명칭과 카드의 권리는 각 권리자에게 있습니다.
+[asundr/gwent-classic](https://github.com/asundr/gwent-classic)과 [Wanesia/gwent-classic-multiplayer](https://github.com/Wanesia/gwent-classic-multiplayer)를 비교했습니다. 후자의 결정적 난수 모듈과 언어 사전 등록·조회 코드를 기반으로 사용했습니다. [원본 라이선스와 고지](docs/lib/NOTICE.txt)를 함께 제공합니다. 대전과 덱 구성, 점수 입력, 통계 엔진은 실물판에 맞춰 별도로 구현했습니다. 배경은 [내장 이미지 생성 도구로 만든 풍경](docs/assets/artwork.md)입니다. 카드 그림은 저장소 소유자가 제공한 Gwent Classic 이미지입니다. 카드 일러스트와 관련 명칭의 권리는 CD PROJEKT RED 등 각 권리자에게 있습니다.

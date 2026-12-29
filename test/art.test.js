@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises'
+import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {localImages} from '../tools/art-files.js'
@@ -11,6 +11,22 @@ import {imageFor,imageKey,coverage} from '../docs/core/art-match.js'
 
 const indexOf=files=>new Map(files.map(path=>[imageKey(path),path]))
 const originals=Object.keys(aliases)
+
+test('Pages ships both resolutions for every Korean card without local imports',async()=>{
+  const catalog=JSON.parse(await readFile(new URL('../docs/img/catalog.json',import.meta.url),'utf8'))
+  const expected=['lg','sm'].flatMap(size=>originals.map(stem=>`${size}/${stem}.jpg`)).sort()
+  assert.deepEqual(catalog,expected)
+  const index=indexOf(catalog)
+  for(const path of catalog) {
+    const jpg=await readFile(new URL('../docs/img/'+path,import.meta.url))
+    assert.equal(jpg.readUInt16BE(0),0xffd8,path)
+    assert.equal(jpg.readUInt16BE(jpg.length-2),0xffd9,path)
+  }
+  for(const {id} of cards) {
+    assert.match(imageFor(index,id),/^sm\//,id)
+    assert.match(imageFor(index,id,true),/^lg\//,id)
+  }
+})
 
 test('original filenames cover all Korean board game printings at either resolution',()=>{
   assert.equal(originals.length,219)

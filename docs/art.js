@@ -1,16 +1,10 @@
 import {byId} from './core/board.js'
 import {coverage,imageFor,imageKey} from './core/art-match.js'
 
-// Folder scans use same-origin paths. Manual imports are private to this browser.
-const folder=new Map(),imports=new Map(),images=new Map()
+// Pages serves the bundled catalog. Optional overrides stay in this browser.
+const folder=new Map(),imports=new Map()
 const suits={bond:5,spy:6,medic:7,horn:8,morale:9,muster:9,burn:10,decoy:11,
   frost:12,fog:13,rain:14,storm:14,clear:15,brew:7,summon:9,berserk:5}
-
-function rebuild() {
-  images.clear()
-  for(const [key,url] of folder)images.set(key,url)
-  for(const [key,url] of imports)images.set(key,url)
-}
 
 function remember({key,bytes,type}) {
   const blob=new Blob([bytes],{type})
@@ -39,7 +33,7 @@ function storage(mode,run) {
 
 async function loadFolder() {
   const base=new URL('./img/',import.meta.url)
-  const response=await fetch(new URL('catalog.json',base),{cache:'no-store'})
+  const response=await fetch(new URL('catalog.json?v=1',base),{cache:'no-store'})
   if(!response.ok)return
   for(const path of await response.json()) {
     if(!/^(?:(?:lg|sm)\/)?[a-zA-Z0-9_-]+\.[a-zA-Z]+$/.test(path))continue
@@ -56,11 +50,10 @@ async function restore() {
 export async function initArt() {
   // Storage restrictions or a missing optional folder should never prevent a match.
   await Promise.allSettled([loadFolder(),restore()])
-  rebuild()
 }
 
 export function artStatus() {
-  return {...coverage(images),saved:imports.size}
+  return {...coverage(new Map([...folder,...imports])),saved:imports.size}
 }
 
 async function readImage([key,file]) {
@@ -101,7 +94,6 @@ export async function assignArt(files,onProgress) {
     matched+=rows.length
     onProgress?.(Math.min(i+batchSize,entries.length),entries.length)
   }
-  rebuild()
   return {matched,skipped:selected.size-matched,persistent,...artStatus()}
 }
 
@@ -109,7 +101,6 @@ export async function clearArt() {
   const cleared=await storage('readwrite',store=>store.clear()).then(()=>true,()=>false)
   for(const url of imports.values())URL.revokeObjectURL(url)
   imports.clear()
-  rebuild()
   return cleared
 }
 
@@ -120,7 +111,7 @@ document.addEventListener('error',event=>{
 
 export function art(id,{optional=false,large=false}={}) {
   const card=byId[id]
-  const url=imageFor(images,id,large)
+  const url=imageFor(imports,id,large)??imageFor(folder,id,large)
   if(!url&&optional)return ''
   if(url&&large)return `<img class="fullart" src="${url}" alt="">`
   const tile=card.type==='leader'?3:card.type==='hero'&&card.strength===15&&card.lanes[0]===0?0:

@@ -5,7 +5,7 @@ node_modules/
 results/
 /stats.json
 
-# Local assets supplied separately by the player
+# Keep local source folders out of the published site
 /img/
 /sfx/
 /svg/
@@ -17,3 +17,5 @@ results/
 /docs/img/sm/*
 !/docs/img/lg/.gitkeep
 !/docs/img/sm/.gitkeep
+!/docs/img/lg/*.jpg
+!/docs/img/sm/*.jpg
