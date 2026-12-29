@@ -1,0 +1,8 @@
+# 전장 배경
+
+`landscapes.webp` · 내장 ImageGen 도구로 생성한 두 장면을 한 파일에 담았다. 다음은 생성에 사용한 프롬프트다.
+
+Create one landscape 3:2 aspect ratio production texture sheet for a sophisticated medieval scorekeeping app. EXACTLY TWO equally sized extremely wide panoramic paintings stacked vertically, one covering top half, other covering bottom half, touching directly edge to edge at the exact halfway point. Each separate strip is a 3:1 panorama. The paintings are evocative, deeply atmospheric, richly detailed original fantasy environment paintings, classical oil and gouache matte illustration, ink-black shadows and grainy brushwork, restrained sophisticated dark rich colors. No text or typography, no symbols, frames, UI, dividers, no margins. No people.
+UPPER HALF, blue: sweeping blue hour panoramic alpine hills & lake, a majestic detailed blue medieval fortress city with pennants and high blue pointed roofs on the right at 76% width, faintly glowing windows, luminous pale blue light through an overcast sky and pale distant mountains behind it, tiny birds. Dark indigo fine mist and pines, dark silhouettes. Cool steel and luminous sapphire. Left 45% quiet dark negative space.
+LOWER HALF, red: a haunted crimson panorama of ragged craggy peaks, a prominent jagged dark black broken volcanic mountain with a pointed peak at 76% width, a big glowing blood red sun setting just behind the crags at the right, a few bats in the sky, smoke, a gnarled dead tree on the far right edge. Scarlet, warm rust and deep black crimson. Left 45% quiet dark negative space.
+Keep both compositions legible at small scale and use the same horizon in each strip. Each strip should have its focus on the RIGHT THIRD. Beautiful moody high contrast light, exquisite detail.

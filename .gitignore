@@ -1,0 +1,6 @@
+.local/
+node_modules/
+*.log
+.DS_Store
+results/
+/stats.json

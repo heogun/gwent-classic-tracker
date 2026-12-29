@@ -1,0 +1,12 @@
+{
+  "name":"gwent-classic-tracker",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=20"},
+  "scripts":{
+    "start":"node tools/serve.js",
+    "test":"node --test",
+    "build":"node tools/import.js",
+    "simulate":"node tools/simulate.js"
+  }
+}
