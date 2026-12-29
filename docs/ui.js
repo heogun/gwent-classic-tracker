@@ -1,3 +1,4 @@
+import {art} from './art.js'
 import {t} from './lib/i18n.js'
 import {factions,byId,copies} from './core/board.js'
 import {icon,crest} from './icons.js'
@@ -26,8 +27,8 @@ export function openModal(title,body,wide=false) {
   if(!modal.open) modal.showModal()
   modal.scrollTop=0
 }
-export function guide(stats=false) {
-  const items=t(stats?'statsInfo':'guide')
+export function guide(stats=false,play=false) {
+  const items=t(stats?'statsInfo':play?'duelHelp':'guide')
   openModal(t(stats?'method':'help'),items.map(([title,text])=>`<h3>${title}</h3><p>${text}</p>`).join('')+
     `<p>${t('unofficial')} · <a href="https://github.com/heogun/gwent-classic-tracker" target="_blank" rel="noopener">${t('source')}</a> · <a href="./lib/NOTICE.txt" target="_blank" rel="noopener">${t('license')}</a></p>`)
 }
@@ -46,6 +47,13 @@ export function save(key,value) {
   try { localStorage.setItem('gc1:'+key,JSON.stringify(value)) } catch { toast(t('storageError')) }
 }
 
+export function rulesFor(id) {
+  const c=byId[id]
+  const rules=c.abilities.filter(key=>!['muster','summon','berserk'].includes(key))
+    .map(key=>t('rule.'+(key==='burn'&&c.type==='unit'&&!c.globalBurn?'laneBurn':key)))
+  if(c.type==='hero')rules.push(t('rule.hero'))
+  return rules.map(esc).join(' ')
+}
 export function matchText(c,query) {
   const q=query.trim().toLowerCase()
   return !q || copies[c.id].some(({id})=>[id,name(id),effect(id)].some(v=>v.toLowerCase().includes(q)))
@@ -67,8 +75,8 @@ export function cardItem(c,pick=false,starter=false) {
 }
 export function detail(id,extra='') {
   const c=byId[id]
-  openModal(name(id),`<div class="item detail">${badge(c)}<div>${fname(c.faction)}<small>${typeLine(c)}</small></div>${crest(c.faction)}</div>
-    ${effect(id)!=='-'?`<p class="ability">${esc(effect(id))}</p>`:''}${extra}
+  openModal(name(id),`<div class="item detail">${art(id)}${badge(c)}<div>${fname(c.faction)}<small>${typeLine(c)}</small></div>${crest(c.faction)}</div>
+    ${effect(id)!=='-'?`<p class="ability">${esc(effect(id))}</p>`:''}<p>${rulesFor(id)}</p>${extra}
     <p class="flavor">${esc(t('cards.'+id+'.flavor'))}</p>
     <div class="ids">${copies[id].map(x=>`<div>${x.id}${x.starter?' · '+t('starter'):''}${x.side?' · '+t('side'):''}</div>`).join('')}</div>`)
 }

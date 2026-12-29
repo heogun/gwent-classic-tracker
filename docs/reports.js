@@ -1,3 +1,6 @@
+import {interval} from './core/sim.js'
+import {savedDeck} from './builder.js'
+import {valid} from './core/deck.js'
 import {t} from './lib/i18n.js'
 import {groups, copies, byId, factions} from './core/board.js'
 import {icon,crest} from './icons.js'
@@ -32,7 +35,17 @@ export function catalog() {
 const cols=['pickRate','winRate','playRate','usedRate','picks','uses']
 const state={q:'',f:'',type:'',sort:'winRate',dir:-1}
 const percent=value=>value==null?'—':(value*100).toFixed(1)+'%'
-let saved=read('report',null), baseline, report=saved, job, progress=0, settings
+let saved=read('report2',null), baseline, report=saved, job, progress=0, settings
+let source=saved?'local':'sample'
+const human=()=>source==='versusBot'||source==='versusPeer'
+function confidence(m){
+  return interval(m.wins,m.picks)?.map(percent).join(' – ')??'—'
+}
+function chooseReport(k){
+  source=k
+  state.q=state.type=state.f=''
+  statistics()
+}
 const showStats=()=>main.classList.contains('stats')
 function metrics(c) {
   const {picked=0,won=0,used=0,usedWon=0}=report.cards[c.id]||{}
@@ -67,7 +80,7 @@ export async function statistics() {
   if(!baseline) {
     main.innerHTML='<h1>'+t('stats')+' …</h1>'
     try {
-      const res=await fetch('./data/report.json')
+      const res=await fetch('./data/report.json?v=2')
       if(!res.ok) throw Error()
       baseline=await res.json()
       report??=baseline
@@ -76,12 +89,19 @@ export async function statistics() {
     }
     if(!showStats()) return
   }
+  if(human()) report=read(source==='versusBot'?'duel-bot':'duel-friend',null)
+  else report=source==='local'?saved:baseline
+  const title=`<div class="sectiontitle"><h1>${t('lab')}</h1>${button('setup',icon('begin',17)+t('run'),'primary',job?'disabled':'')}</div>
+    <div id="progress"></div><div class="sources">${['sample',...(saved?['local']:[]),'versusBot','versusPeer'].map(k=>
+      button('source '+k,t(k),'plain '+(source===k?'selected':''),`aria-pressed="${source===k}"`)).join('')}</div>`
+  if(!report){
+    main.innerHTML=title+`<div class="waitroom"><h2>${t('noGames')}</h2><p>${t('humanHelp')}</p><a href="#play">${t('play')}</a></div>`
+    progressBar()
+    return
+  }
   const {games,draws,seed,mode,first,second}=report
   const match=first || second?' · '+(first?fname(first):t('random'))+' × '+(second?fname(second):t('random')):''
-  main.innerHTML=`<div class="sectiontitle"><h1>${t('lab')}</h1>${button('setup',icon('play',17)+t('run'),'primary',job?'disabled':'')}</div>
-    <div id="progress"></div>
-    <div class="reportmeta"><span>${report===baseline?t('sample'):t('local')} · ${t(mode)}${match}<br>${t('summary',{n:num(games),draws:num(draws),seed})}</span>
-      ${saved && baseline?button('toggle',report===baseline?t('local'):t('sample'),'plain'):''}
+  main.innerHTML=title+`<div class="reportmeta"><span>${human()?t('humanHelp'):t('estimate')+' · '+t(mode)+match}<br>${t(human()?'summaryHuman':'summary',{n:num(games),draws:num(draws),seed})}</span>
       ${button('method',icon('info',17)+t('method'),'quiet')}</div>
     <div class="facgrid">${factions.map(f=>{
       const x=report.factions[f]
@@ -105,15 +125,32 @@ function setup() {
   openModal(t('simsetup'),`<form id="sim">
     <div class="formgrid">
     <label>${t('count')}<select name="count">${options([100,1000,5000,10000,50000,100000],settings?.count||1000,num)}</select></label>
-    <label>${t('policy')}<select name="mode">${options(['draft','starter'],report.mode,t)}</select></label>
-    <label>${t('ours')}<select name="first">${factionOptions(report.first,'random')}</select></label>
-    <label>${t('theirs')}<select name="second">${factionOptions(report.second,'random')}</select></label>
-    </div><label>${t('seed')}<input type="number" inputmode="numeric" name="seed" required min="0" max="4294967295" value="${report.seed}"></label>
-    <p>${t('statsInfo.3.1')}</p><button class="primary">${icon('play',16)}${t('run')}</button></form>`)
-  modal.querySelector('#sim').onsubmit=e=>{
+    <label>${t('policy')}<select name="mode">${options(['draft','starter','versusSaved'],report?.mode||'draft',t)}</select></label>
+    <label>${t('ours')}<select name="first">${factionOptions(report?.first||'','random')}</select></label>
+    <label>${t('theirs')}<select name="second">${factionOptions(report?.second||'','random')}</select></label>
+    </div><label>${t('seed')}<input type="number" inputmode="numeric" name="seed" required min="0" max="4294967295" value="${report?.seed??20261229}"></label>
+    <p id="sim-advice">${t('statsInfo.3.1')}</p><button class="primary">${icon('begin',16)}${t('run')}</button></form>`)
+  const form=modal.querySelector('#sim')
+  function updateMode() {
+    const own=form.elements.mode.value==='versusSaved'
+    const select=form.elements.first
+    select.options[0].disabled=own
+    if(own && !select.value) select.value=read('faction','NOR')
+    modal.querySelector('#sim-advice').textContent=own?t('analysisHint'):t('statsInfo.3.1')
+  }
+  form.elements.mode.onchange=updateMode
+  updateMode()
+  form.onsubmit=e=>{
     e.preventDefault()
     const data=Object.fromEntries(new FormData(e.target))
     settings={...data,seed:+data.seed,count:+data.count}
+    if(data.mode==='versusSaved') {
+      settings.custom=savedDeck(data.first)
+      if(!valid(settings.custom)||data.first===data.second){
+        modal.querySelector('#sim-advice').textContent=t(!valid(settings.custom)?'deckError':'otherFaction')
+        return
+      }
+    }
     progress=0
     modal.close()
     try {
@@ -121,7 +158,8 @@ function setup() {
       job.onmessage=({data})=>{
         if(!data.report) { progress=data.games;progressBar();return }
         saved=report=data.report
-        save('report',report)
+        save('report2',report)
+        source='local'
         state.f=state.q=state.type=''
         stop()
         toast(t('newData'))
@@ -138,8 +176,8 @@ function stop() {
   if(showStats()) statistics()
 }
 function exportCSV() {
-  const fields=['id',t('select'),t('cardName'),t('matches'),...cols.map(k=>t(k)),t('wins'),t('usedWins'),t('seed'),t('policy')]
-  const data=rows().map(m=>[m.id,fname(m.f),name(m.id),m.n,...cols.map(k=>k.endsWith('Rate')?percent(m[k]):m[k]),m.wins,m.usedWon,report.seed,t(report.mode)])
+  const fields=['id',t('select'),t('cardName'),t('matches'),...cols.map(k=>t(k)),t('wins'),t('usedWins'),t('uncertainty'),t('seed'),t('policy')]
+  const data=rows().map(m=>[m.id,fname(m.f),name(m.id),m.n,...cols.map(k=>k.endsWith('Rate')?percent(m[k]):m[k]),m.wins,m.usedWon,confidence(m),report.seed,t(report.mode)])
   const lines=[fields,...data].map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
@@ -152,7 +190,7 @@ function exportCSV() {
 export function statsAction(action,arg) {
   switch(action) {
     case 'retry': statistics();break
-    case 'toggle': report=report===baseline?saved:baseline;statistics();break
+    case 'source':chooseReport(arg);break
     case 'setup': setup();break
     case 'stop': stop();break
     case 'method': guide(true);break
@@ -162,7 +200,7 @@ export function statsAction(action,arg) {
       const rest=m.n-m.picks
       const delta=rest && m.picks ? 100*(m.winRate-(report.factions[m.f].wins-m.wins)/rest) : null
       detail(arg,`<div class="breakdown">${cols.map(k=>`<div>${t(k)}<b>${value(m,k)}</b></div>`).join('')}</div>
-        <div class="difference">${t('delta')}<b>${delta===null?'—':(delta>0?'+':'')+delta.toFixed(1)+'%p'}</b></div>
+        <div class="difference">${t('uncertainty')}<b>${confidence(m)}</b></div><div class="difference">${t('delta')}<b>${delta===null?'—':(delta>0?'+':'')+delta.toFixed(1)+'%p'}</b></div>
         <p>${t('wins')} ${num(m.wins)} / ${num(m.picks)} · ${t('usedRate')} ${num(m.usedWon)} / ${num(m.uses)}</p>`)
       break
     }

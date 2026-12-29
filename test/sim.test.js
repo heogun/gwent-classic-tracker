@@ -35,7 +35,7 @@ test('only the requested starter decks are used and side decks are excluded',()=
 })
 test('stored result includes every draftable card and reconciles wins with draws',()=>{
   const baseline=JSON.parse(readFileSync(new URL('../docs/data/report.json',import.meta.url)))
-  assert.equal(baseline.games,50000)
+  assert.equal(baseline.games,100000)
   assert.equal(Object.keys(baseline.cards).length,277)
   validate(baseline)
 })

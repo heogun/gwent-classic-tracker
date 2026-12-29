@@ -1,1696 +1,1697 @@
 {
-  "version": 1,
+  "version": 2,
   "seed": 20261229,
   "mode": "draft",
   "first": "",
   "second": "",
-  "games": 50000,
-  "rounds": 121848,
-  "draws": 829,
+  "custom": null,
+  "games": 100000,
+  "rounds": 256532,
+  "draws": 1374,
   "factions": {
+    "MON": {
+      "n": 40000,
+      "wins": 19564
+    },
     "NIL": {
-      "n": 19953,
-      "wins": 9298
+      "n": 40000,
+      "wins": 21852
     },
     "SCO": {
-      "n": 19954,
-      "wins": 8084
+      "n": 40000,
+      "wins": 15408
     },
     "SKE": {
-      "n": 19869,
-      "wins": 9560
+      "n": 40000,
+      "wins": 17389
     },
     "NOR": {
-      "n": 20153,
-      "wins": 9496
-    },
-    "MON": {
-      "n": 20071,
-      "wins": 12733
+      "n": 40000,
+      "wins": 24413
     }
   },
   "cards": {
-    "NIL005": {
-      "picked": 3933,
-      "won": 1900,
-      "used": 3933,
-      "usedWon": 1900
-    },
-    "NIL012": {
-      "picked": 11606,
-      "won": 5488,
-      "used": 5161,
-      "usedWon": 2710
-    },
-    "NIL007": {
-      "picked": 17588,
-      "won": 8289,
-      "used": 7845,
-      "usedWon": 4340
-    },
-    "NIL055": {
-      "picked": 14563,
-      "won": 6776,
-      "used": 7585,
-      "usedWon": 3569
-    },
-    "NIL006": {
-      "picked": 14712,
-      "won": 7107,
-      "used": 6317,
-      "usedWon": 3684
-    },
-    "NIL053": {
-      "picked": 8833,
-      "won": 4305,
-      "used": 3915,
-      "usedWon": 2137
-    },
-    "NIL008": {
-      "picked": 17637,
-      "won": 8364,
-      "used": 7860,
-      "usedWon": 4430
-    },
-    "NIL014": {
-      "picked": 13927,
-      "won": 6525,
-      "used": 6169,
-      "usedWon": 3006
-    },
-    "NIL048": {
-      "picked": 10996,
-      "won": 5201,
-      "used": 4704,
-      "usedWon": 2365
-    },
-    "NIL010": {
-      "picked": 11322,
-      "won": 5375,
-      "used": 5095,
-      "usedWon": 2619
-    },
-    "NIL013": {
-      "picked": 8968,
-      "won": 4198,
-      "used": 3869,
-      "usedWon": 1898
-    },
-    "NIL042": {
-      "picked": 7421,
-      "won": 3352,
-      "used": 2930,
-      "usedWon": 1043
-    },
-    "NIL054": {
-      "picked": 4865,
-      "won": 2228,
-      "used": 614,
-      "usedWon": 169
-    },
-    "NIL009": {
-      "picked": 11458,
-      "won": 5435,
-      "used": 5070,
-      "usedWon": 2649
-    },
-    "NIL024": {
-      "picked": 7231,
-      "won": 3322,
-      "used": 2942,
-      "usedWon": 1200
-    },
-    "NIL029-1/3": {
-      "picked": 16458,
-      "won": 7648,
-      "used": 10070,
-      "usedWon": 4454
-    },
-    "NIL023": {
-      "picked": 8235,
-      "won": 3876,
-      "used": 3511,
-      "usedWon": 1652
-    },
-    "NIL057": {
-      "picked": 7253,
-      "won": 3248,
-      "used": 2928,
-      "usedWon": 1091
-    },
-    "NIL043": {
-      "picked": 5729,
-      "won": 2678,
-      "used": 3967,
-      "usedWon": 2096
-    },
-    "NIL051": {
-      "picked": 12929,
-      "won": 6144,
-      "used": 5386,
-      "usedWon": 2854
-    },
-    "NIL011": {
-      "picked": 11313,
-      "won": 5405,
-      "used": 5100,
-      "usedWon": 2662
-    },
-    "NIL046": {
-      "picked": 8137,
-      "won": 3745,
-      "used": 3391,
-      "usedWon": 1449
-    },
-    "NIL050": {
-      "picked": 6543,
-      "won": 2897,
-      "used": 2515,
-      "usedWon": 865
-    },
-    "NIL028": {
-      "picked": 7215,
-      "won": 3258,
-      "used": 2897,
-      "usedWon": 1064
-    },
-    "NIL064-1/3": {
-      "picked": 11464,
-      "won": 5637,
-      "used": 5326,
-      "usedWon": 2707
-    },
-    "NIL061-1/3": {
-      "picked": 11334,
-      "won": 5521,
-      "used": 5575,
-      "usedWon": 2727
-    },
-    "NIL062-1/3": {
-      "picked": 11447,
-      "won": 5225,
-      "used": 2572,
-      "usedWon": 1268
-    },
-    "NIL063-1/3": {
-      "picked": 11348,
-      "won": 5082,
-      "used": 2520,
-      "usedWon": 987
-    },
-    "NIL060-1/3": {
-      "picked": 11348,
-      "won": 5105,
-      "used": 1970,
-      "usedWon": 957
-    },
-    "SCO001": {
-      "picked": 3903,
-      "won": 1704,
-      "used": 3706,
-      "usedWon": 1637
-    },
-    "SCO006": {
-      "picked": 14659,
-      "won": 6165,
-      "used": 5507,
-      "usedWon": 2931
-    },
-    "SCO031": {
-      "picked": 7423,
-      "won": 2940,
-      "used": 2681,
-      "usedWon": 916
-    },
-    "SCO051": {
-      "picked": 9732,
-      "won": 3890,
-      "used": 3824,
-      "usedWon": 1497
-    },
-    "SCO014": {
-      "picked": 13917,
-      "won": 5687,
-      "used": 5525,
-      "usedWon": 2401
-    },
-    "SCO025": {
-      "picked": 15566,
-      "won": 6263,
-      "used": 7259,
-      "usedWon": 2763
-    },
-    "SCO007": {
-      "picked": 17655,
-      "won": 7246,
-      "used": 6964,
-      "usedWon": 3508
-    },
-    "SCO009": {
-      "picked": 17580,
-      "won": 7210,
-      "used": 6878,
-      "usedWon": 3423
-    },
-    "SCO032": {
-      "picked": 8231,
-      "won": 3331,
-      "used": 3184,
-      "usedWon": 1276
-    },
-    "SCO035": {
-      "picked": 15665,
-      "won": 6343,
-      "used": 7845,
-      "usedWon": 3041
-    },
-    "SCO022": {
-      "picked": 15622,
-      "won": 6319,
-      "used": 7990,
-      "usedWon": 3190
-    },
-    "SCO028": {
-      "picked": 14716,
-      "won": 5914,
-      "used": 6297,
-      "usedWon": 2015
-    },
-    "SCO020": {
-      "picked": 8174,
-      "won": 3299,
-      "used": 3058,
-      "usedWon": 1167
-    },
-    "SCO047": {
-      "picked": 11379,
-      "won": 4698,
-      "used": 4536,
-      "usedWon": 2068
-    },
-    "SCO053": {
-      "picked": 8240,
-      "won": 3285,
-      "used": 3195,
-      "usedWon": 1239
-    },
-    "SCO034-1/3": {
-      "picked": 16286,
-      "won": 6552,
-      "used": 9100,
-      "usedWon": 3492
-    },
-    "SCO042": {
-      "picked": 17650,
-      "won": 7053,
-      "used": 10073,
-      "usedWon": 3395
-    },
-    "SCO021": {
-      "picked": 6639,
-      "won": 2577,
-      "used": 2264,
-      "usedWon": 636
-    },
-    "SCO038": {
-      "picked": 17158,
-      "won": 6940,
-      "used": 8699,
-      "usedWon": 3595
-    },
-    "SCO065-1/3": {
-      "picked": 11469,
-      "won": 4825,
-      "used": 4653,
-      "usedWon": 1944
-    },
-    "SCO060-1/3": {
-      "picked": 11388,
-      "won": 4627,
-      "used": 3597,
-      "usedWon": 1198
-    },
-    "SCO067-1/3": {
-      "picked": 11508,
-      "won": 4562,
-      "used": 2280,
-      "usedWon": 711
-    },
-    "SCO066-1/3": {
-      "picked": 11477,
-      "won": 4705,
-      "used": 3423,
-      "usedWon": 1343
-    },
-    "SKE001": {
-      "picked": 4000,
-      "won": 2233,
-      "used": 2291,
-      "usedWon": 1424
-    },
-    "SKE009": {
-      "picked": 10101,
-      "won": 4910,
-      "used": 3856,
-      "usedWon": 1991
-    },
-    "SKE006": {
-      "picked": 14969,
-      "won": 7448,
-      "used": 5490,
-      "usedWon": 3346
-    },
-    "SKE021": {
-      "picked": 8483,
-      "won": 3854,
-      "used": 3137,
-      "usedWon": 1178
-    },
-    "SKE022": {
-      "picked": 16597,
-      "won": 7997,
-      "used": 11099,
-      "usedWon": 5524
-    },
-    "SKE041": {
-      "picked": 6772,
-      "won": 3197,
-      "used": 2360,
-      "usedWon": 1004
-    },
-    "SKE020-1/3": {
-      "picked": 15909,
-      "won": 7539,
-      "used": 7995,
-      "usedWon": 3538
-    },
-    "SKE038": {
-      "picked": 13390,
-      "won": 6551,
-      "used": 5107,
-      "usedWon": 2777
-    },
-    "SKE047-1/3": {
-      "picked": 17821,
-      "won": 8557,
-      "used": 10230,
-      "usedWon": 4981
-    },
-    "SKE033-1/3": {
-      "picked": 16754,
-      "won": 8060,
-      "used": 9138,
-      "usedWon": 4219
-    },
-    "SKE029": {
-      "picked": 6792,
-      "won": 3151,
-      "used": 2411,
-      "usedWon": 988
-    },
-    "SKE030": {
-      "picked": 8508,
-      "won": 3944,
-      "used": 3195,
-      "usedWon": 1329
-    },
-    "SKE008": {
-      "picked": 17776,
-      "won": 8638,
-      "used": 6954,
-      "usedWon": 4093
-    },
-    "SKE007": {
-      "picked": 14276,
-      "won": 7012,
-      "used": 5447,
-      "usedWon": 3029
-    },
-    "SKE045": {
-      "picked": 8393,
-      "won": 4018,
-      "used": 3086,
-      "usedWon": 1480
-    },
-    "SKE032": {
-      "picked": 7752,
-      "won": 3631,
-      "used": 2699,
-      "usedWon": 1140
-    },
-    "SKE049": {
-      "picked": 7772,
-      "won": 3629,
-      "used": 2798,
-      "usedWon": 1222
-    },
-    "SKE039": {
-      "picked": 8452,
-      "won": 4065,
-      "used": 3084,
-      "usedWon": 1550
-    },
-    "SKE017": {
-      "picked": 8632,
-      "won": 4157,
-      "used": 3187,
-      "usedWon": 1566
-    },
-    "SKE037": {
-      "picked": 8361,
-      "won": 3960,
-      "used": 3135,
-      "usedWon": 1445
-    },
-    "SKE058-1/3": {
-      "picked": 10219,
-      "won": 4821,
-      "used": 1517,
-      "usedWon": 662
-    },
-    "SKE054-1/3": {
-      "picked": 10188,
-      "won": 4877,
-      "used": 1976,
-      "usedWon": 856
-    },
-    "SKE053-1/3": {
-      "picked": 10255,
-      "won": 4900,
-      "used": 1368,
-      "usedWon": 733
-    },
-    "SKE056-1/3": {
-      "picked": 10426,
-      "won": 5142,
-      "used": 3816,
-      "usedWon": 1727
-    },
-    "SKE055-1/3": {
-      "picked": 10401,
-      "won": 4890,
-      "used": 806,
-      "usedWon": 349
-    },
-    "SCO011": {
-      "picked": 11579,
-      "won": 4885,
-      "used": 4679,
-      "usedWon": 2208
-    },
-    "SCO048": {
-      "picked": 8204,
-      "won": 3424,
-      "used": 3166,
-      "usedWon": 1383
-    },
-    "SCO041": {
-      "picked": 8262,
-      "won": 3250,
-      "used": 3105,
-      "usedWon": 1152
-    },
-    "SCO055": {
-      "picked": 6499,
-      "won": 2602,
-      "used": 2149,
-      "usedWon": 623
-    },
-    "SCO017": {
-      "picked": 5871,
-      "won": 2386,
-      "used": 506,
-      "usedWon": 166
-    },
-    "SCO013": {
-      "picked": 8940,
-      "won": 3675,
-      "used": 3505,
-      "usedWon": 1483
-    },
-    "SCO033": {
-      "picked": 7378,
-      "won": 2932,
-      "used": 2568,
-      "usedWon": 840
-    },
-    "SCO012": {
-      "picked": 11608,
-      "won": 4789,
-      "used": 4488,
-      "usedWon": 2073
-    },
-    "SCO062-1/3": {
-      "picked": 11378,
-      "won": 4864,
-      "used": 5119,
-      "usedWon": 2263
-    },
-    "SCO064-1/3": {
-      "picked": 11350,
-      "won": 4481,
-      "used": 2330,
-      "usedWon": 734
-    },
-    "SCO061-1/3": {
-      "picked": 11317,
-      "won": 4476,
-      "used": 1774,
-      "usedWon": 757
-    },
-    "NOR004": {
-      "picked": 3931,
-      "won": 2019,
-      "used": 2421,
-      "usedWon": 1103
-    },
-    "NOR006": {
-      "picked": 14820,
-      "won": 7292,
-      "used": 6650,
-      "usedWon": 4023
-    },
-    "NOR009": {
-      "picked": 17735,
-      "won": 8473,
-      "used": 8325,
-      "usedWon": 4833
-    },
-    "NOR029": {
-      "picked": 12283,
-      "won": 5900,
-      "used": 5619,
-      "usedWon": 2938
-    },
-    "NOR008": {
-      "picked": 11406,
-      "won": 5429,
-      "used": 5275,
-      "usedWon": 2796
-    },
-    "NOR052": {
-      "picked": 12903,
-      "won": 6088,
-      "used": 6423,
-      "usedWon": 2850
-    },
-    "NOR011": {
-      "picked": 11442,
-      "won": 5527,
-      "used": 5282,
-      "usedWon": 2867
-    },
-    "NOR007": {
-      "picked": 17707,
-      "won": 8484,
-      "used": 8289,
-      "usedWon": 4832
-    },
-    "NOR055": {
-      "picked": 8214,
-      "won": 3819,
-      "used": 3485,
-      "usedWon": 1556
-    },
-    "NOR024": {
-      "picked": 17306,
-      "won": 8140,
-      "used": 10742,
-      "usedWon": 5039
-    },
-    "NOR028": {
-      "picked": 8180,
-      "won": 3815,
-      "used": 3558,
-      "usedWon": 1508
-    },
-    "NOR017": {
-      "picked": 16469,
-      "won": 7685,
-      "used": 9808,
-      "usedWon": 4442
-    },
-    "NOR054": {
-      "picked": 7401,
-      "won": 3400,
-      "used": 3018,
-      "usedWon": 1208
-    },
-    "NOR036": {
-      "picked": 7372,
-      "won": 3399,
-      "used": 2949,
-      "usedWon": 1103
-    },
-    "NOR047": {
-      "picked": 8213,
-      "won": 3856,
-      "used": 3476,
-      "usedWon": 1521
-    },
-    "NOR038": {
-      "picked": 13687,
-      "won": 6209,
-      "used": 6479,
-      "usedWon": 1957
-    },
-    "NOR032-1/3": {
-      "picked": 16542,
-      "won": 7784,
-      "used": 10249,
-      "usedWon": 4641
-    },
-    "NOR014": {
-      "picked": 14100,
-      "won": 6632,
-      "used": 6613,
-      "usedWon": 3283
-    },
-    "NOR049": {
-      "picked": 12995,
-      "won": 6269,
-      "used": 5790,
-      "usedWon": 3166
-    },
-    "NOR021": {
-      "picked": 16969,
-      "won": 8020,
-      "used": 10029,
-      "usedWon": 5064
-    },
-    "NOR015": {
-      "picked": 12968,
-      "won": 6053,
-      "used": 6446,
-      "usedWon": 2771
-    },
-    "NOR056": {
-      "picked": 9179,
-      "won": 4468,
-      "used": 4249,
-      "usedWon": 2299
-    },
-    "NOR048": {
-      "picked": 7410,
-      "won": 3475,
-      "used": 2989,
-      "usedWon": 1196
-    },
-    "NOR062-1/3": {
-      "picked": 11478,
-      "won": 5397,
-      "used": 2171,
-      "usedWon": 1175
-    },
-    "NOR060-1/3": {
-      "picked": 11372,
-      "won": 5283,
-      "used": 2301,
-      "usedWon": 1176
-    },
-    "NOR066-1/3": {
-      "picked": 11361,
-      "won": 5093,
-      "used": 1135,
-      "usedWon": 353
-    },
-    "NOR061-1/3": {
-      "picked": 11539,
-      "won": 5713,
-      "used": 5755,
-      "usedWon": 2813
-    },
-    "SKE005": {
-      "picked": 3962,
-      "won": 2052,
-      "used": 3765,
-      "usedWon": 1944
-    },
-    "SKE046": {
-      "picked": 9349,
-      "won": 4594,
-      "used": 3584,
-      "usedWon": 1911
-    },
-    "SKE010": {
-      "picked": 17848,
-      "won": 8632,
-      "used": 6856,
-      "usedWon": 3941
-    },
-    "SKE031": {
-      "picked": 7768,
-      "won": 3729,
-      "used": 2787,
-      "usedWon": 1260
-    },
-    "SKE036-1/3": {
-      "picked": 16647,
-      "won": 7974,
-      "used": 7928,
-      "usedWon": 3712
-    },
-    "SKE019-1/3": {
-      "picked": 17858,
-      "won": 8629,
-      "used": 10249,
-      "usedWon": 5140
-    },
-    "SKE034": {
-      "picked": 6923,
-      "won": 3208,
-      "used": 2407,
-      "usedWon": 932
-    },
-    "SKE048-1/3": {
-      "picked": 11515,
-      "won": 5443,
-      "used": 1008,
-      "usedWon": 442
-    },
-    "SKE015": {
-      "picked": 6864,
-      "won": 3314,
-      "used": 2394,
-      "usedWon": 1090
-    },
-    "SKE013": {
-      "picked": 9343,
-      "won": 4518,
-      "used": 3533,
-      "usedWon": 1746
-    },
-    "SKE051-1/3": {
-      "picked": 10346,
-      "won": 4880,
-      "used": 1757,
-      "usedWon": 972
-    },
-    "SKE052-1/3": {
-      "picked": 10203,
-      "won": 5257,
-      "used": 4563,
-      "usedWon": 2532
-    },
-    "SKE057-1/3": {
-      "picked": 10293,
-      "won": 4987,
-      "used": 3229,
-      "usedWon": 1476
-    },
-    "SKE002": {
-      "picked": 4008,
-      "won": 1721,
-      "used": 1368,
-      "usedWon": 662
-    },
-    "SKE012": {
-      "picked": 11746,
-      "won": 5693,
-      "used": 4507,
-      "usedWon": 2401
-    },
-    "SKE025": {
-      "picked": 6939,
-      "won": 3215,
-      "used": 2461,
-      "usedWon": 1026
-    },
-    "SKE026": {
-      "picked": 6762,
-      "won": 3168,
-      "used": 2408,
-      "usedWon": 993
-    },
-    "SKE035": {
-      "picked": 3703,
-      "won": 1811,
-      "used": 251,
-      "usedWon": 139
-    },
-    "SKE016": {
-      "picked": 10020,
-      "won": 4879,
-      "used": 3765,
-      "usedWon": 1985
-    },
-    "SKE044": {
-      "picked": 6929,
-      "won": 3201,
-      "used": 2511,
-      "usedWon": 1005
-    },
-    "NIL002": {
-      "picked": 4011,
-      "won": 1613,
-      "used": 4011,
-      "usedWon": 1613
-    },
-    "NIL039": {
-      "picked": 8037,
-      "won": 3807,
-      "used": 3404,
-      "usedWon": 1635
-    },
-    "NIL017": {
-      "picked": 16095,
-      "won": 7510,
-      "used": 8831,
-      "usedWon": 4239
-    },
-    "NIL058": {
-      "picked": 7472,
-      "won": 3403,
-      "used": 3006,
-      "usedWon": 1246
-    },
-    "NIL025": {
-      "picked": 13797,
-      "won": 6514,
-      "used": 6905,
-      "usedWon": 3239
-    },
-    "NIL016": {
-      "picked": 8282,
-      "won": 3826,
-      "used": 3530,
-      "usedWon": 1487
-    },
-    "NIL015": {
-      "picked": 4965,
-      "won": 2334,
-      "used": 644,
-      "usedWon": 199
-    },
-    "NIL044": {
-      "picked": 5795,
-      "won": 2645,
-      "used": 783,
-      "usedWon": 259
-    },
-    "NIL020": {
-      "picked": 8104,
-      "won": 3723,
-      "used": 3377,
-      "usedWon": 1511
-    },
-    "NIL047": {
-      "picked": 8228,
-      "won": 3840,
-      "used": 3342,
-      "usedWon": 1448
-    },
-    "NIL059-1/3": {
-      "picked": 11408,
-      "won": 5455,
-      "used": 4730,
-      "usedWon": 2243
-    },
-    "SCO002": {
-      "picked": 4091,
-      "won": 1429,
-      "used": 1317,
-      "usedWon": 443
-    },
-    "SCO010": {
-      "picked": 11693,
-      "won": 4824,
-      "used": 4569,
-      "usedWon": 2103
-    },
-    "SCO058": {
-      "picked": 8177,
-      "won": 3277,
-      "used": 3145,
-      "usedWon": 1234
-    },
-    "SCO056": {
-      "picked": 11983,
-      "won": 4783,
-      "used": 5117,
-      "usedWon": 1852
-    },
-    "SCO019": {
-      "picked": 8156,
-      "won": 3355,
-      "used": 3035,
-      "usedWon": 1293
-    },
-    "SCO008": {
-      "picked": 11447,
-      "won": 4730,
-      "used": 4460,
-      "usedWon": 1988
-    },
-    "SCO059": {
-      "picked": 7521,
-      "won": 3019,
-      "used": 2670,
-      "usedWon": 869
-    },
-    "NOR001": {
-      "picked": 4004,
-      "won": 1749,
-      "used": 551,
-      "usedWon": 221
-    },
-    "NOR051": {
-      "picked": 14415,
-      "won": 6974,
-      "used": 6443,
-      "usedWon": 3633
-    },
-    "NOR012": {
-      "picked": 8984,
-      "won": 4270,
-      "used": 4081,
-      "usedWon": 2052
-    },
-    "NOR042": {
-      "picked": 7314,
-      "won": 3310,
-      "used": 1111,
-      "usedWon": 293
-    },
-    "NOR027": {
-      "picked": 8058,
-      "won": 3784,
-      "used": 3484,
-      "usedWon": 1597
-    },
-    "NOR050": {
-      "picked": 7344,
-      "won": 3349,
-      "used": 2926,
-      "usedWon": 1068
-    },
-    "NOR033": {
-      "picked": 7235,
-      "won": 3289,
-      "used": 1168,
-      "usedWon": 332
-    },
-    "NOR037": {
-      "picked": 8162,
-      "won": 3940,
-      "used": 3622,
-      "usedWon": 1796
-    },
-    "NOR058": {
-      "picked": 7371,
-      "won": 3395,
-      "used": 3043,
-      "usedWon": 1203
-    },
-    "NOR045": {
-      "picked": 6548,
-      "won": 2967,
-      "used": 2467,
-      "usedWon": 825
-    },
-    "NOR013": {
-      "picked": 11521,
-      "won": 5616,
-      "used": 5445,
-      "usedWon": 2980
-    },
-    "NOR059-1/3": {
-      "picked": 11517,
-      "won": 5629,
-      "used": 4799,
-      "usedWon": 2316
-    },
-    "NOR063-1/3": {
-      "picked": 11541,
-      "won": 5271,
-      "used": 3230,
-      "usedWon": 1247
-    },
-    "NOR010": {
-      "picked": 11364,
-      "won": 5466,
-      "used": 5225,
-      "usedWon": 2820
-    },
-    "NOR041": {
-      "picked": 12576,
-      "won": 6073,
-      "used": 5629,
-      "usedWon": 3071
-    },
-    "NOR044": {
-      "picked": 5793,
-      "won": 2816,
-      "used": 4180,
-      "usedWon": 2303
-    },
-    "NOR046": {
-      "picked": 6551,
-      "won": 2959,
-      "used": 2443,
-      "usedWon": 776
-    },
-    "NOR065-1/3": {
-      "picked": 11483,
-      "won": 5228,
-      "used": 2616,
-      "usedWon": 920
-    },
-    "NIL003": {
-      "picked": 3935,
-      "won": 1733,
-      "used": 3391,
-      "usedWon": 1268
-    },
-    "NIL021": {
-      "picked": 3395,
-      "won": 1584,
-      "used": 458,
-      "usedWon": 163
-    },
-    "NIL031": {
-      "picked": 17247,
-      "won": 8008,
-      "used": 10472,
-      "usedWon": 4544
-    },
-    "NIL045": {
-      "picked": 11911,
-      "won": 5628,
-      "used": 4951,
-      "usedWon": 2563
-    },
-    "NIL052": {
-      "picked": 8118,
-      "won": 3755,
-      "used": 3464,
-      "usedWon": 1558
-    },
-    "NIL036": {
-      "picked": 14656,
-      "won": 6718,
-      "used": 7495,
-      "usedWon": 2820
-    },
-    "NIL066-1/3": {
-      "picked": 11357,
-      "won": 5171,
-      "used": 2602,
-      "usedWon": 939
-    },
     "MON004": {
-      "picked": 4141,
-      "won": 2843,
-      "used": 3172,
-      "usedWon": 2152
-    },
-    "MON018": {
-      "picked": 10493,
-      "won": 6669,
-      "used": 3970,
-      "usedWon": 2475
-    },
-    "MON007": {
-      "picked": 17488,
-      "won": 11235,
-      "used": 8002,
-      "usedWon": 5708
-    },
-    "MON024": {
-      "picked": 10402,
-      "won": 6708,
-      "used": 6391,
-      "usedWon": 4203
-    },
-    "MON043": {
-      "picked": 7101,
-      "won": 4484,
-      "used": 2479,
-      "usedWon": 1480
-    },
-    "MON025": {
-      "picked": 10448,
-      "won": 6703,
-      "used": 6411,
-      "usedWon": 4211
-    },
-    "MON027": {
-      "picked": 7922,
-      "won": 5112,
-      "used": 2821,
-      "usedWon": 1881
-    },
-    "MON011": {
-      "picked": 9621,
-      "won": 6213,
-      "used": 3731,
-      "usedWon": 2576
-    },
-    "MON062": {
-      "picked": 7058,
-      "won": 4449,
-      "used": 2414,
-      "usedWon": 1423
-    },
-    "MON034": {
-      "picked": 7091,
-      "won": 4487,
-      "used": 2468,
-      "usedWon": 1498
-    },
-    "MON013": {
-      "picked": 8745,
-      "won": 5580,
-      "used": 3348,
-      "usedWon": 2199
-    },
-    "MON046": {
-      "picked": 14413,
-      "won": 9043,
-      "used": 5943,
-      "usedWon": 3320
+      "picked": 7897,
+      "won": 3730,
+      "used": 4455,
+      "usedWon": 2084
     },
     "MON009": {
-      "picked": 17573,
-      "won": 11269,
-      "used": 8158,
-      "usedWon": 5757
+      "picked": 39750,
+      "won": 19458,
+      "used": 19380,
+      "usedWon": 9945
     },
-    "MON037": {
-      "picked": 7186,
-      "won": 4481,
-      "used": 2458,
-      "usedWon": 1350
-    },
-    "MON015": {
-      "picked": 16276,
-      "won": 10321,
-      "used": 9502,
-      "usedWon": 6028
-    },
-    "MON012": {
-      "picked": 11116,
-      "won": 7138,
-      "used": 4352,
-      "usedWon": 3012
-    },
-    "MON058": {
-      "picked": 7997,
-      "won": 5086,
-      "used": 2975,
-      "usedWon": 1904
-    },
-    "MON038-1/3": {
-      "picked": 16291,
-      "won": 10300,
-      "used": 8801,
-      "usedWon": 5394
-    },
-    "MON051": {
-      "picked": 5591,
-      "won": 3556,
-      "used": 3729,
-      "usedWon": 2597
-    },
-    "MON060": {
-      "picked": 7050,
-      "won": 4521,
-      "used": 2461,
-      "usedWon": 1519
+    "MON007": {
+      "picked": 39498,
+      "won": 19332,
+      "used": 20807,
+      "usedWon": 10598
     },
     "MON057": {
-      "picked": 9612,
-      "won": 6022,
-      "used": 7144,
-      "usedWon": 4466
-    },
-    "MON049": {
-      "picked": 7931,
-      "won": 5063,
-      "used": 2942,
-      "usedWon": 1921
-    },
-    "MON026": {
-      "picked": 10349,
-      "won": 6577,
-      "used": 6365,
-      "usedWon": 4132
-    },
-    "MON067-1/3": {
-      "picked": 11415,
-      "won": 7274,
-      "used": 2954,
-      "usedWon": 1775
-    },
-    "MON066-1/3": {
-      "picked": 11453,
-      "won": 7162,
-      "used": 1297,
-      "usedWon": 806
-    },
-    "MON063-1/3": {
-      "picked": 11423,
-      "won": 7154,
-      "used": 2159,
-      "usedWon": 1032
-    },
-    "MON068-1/3": {
-      "picked": 11350,
-      "won": 7340,
-      "used": 3945,
-      "usedWon": 2580
-    },
-    "MON064-1/3": {
-      "picked": 11401,
-      "won": 7158,
-      "used": 1727,
-      "usedWon": 1190
-    },
-    "SCO052": {
-      "picked": 4916,
-      "won": 1973,
-      "used": 399,
-      "usedWon": 107
-    },
-    "SCO054": {
-      "picked": 9024,
-      "won": 3688,
-      "used": 3514,
-      "usedWon": 1590
-    },
-    "SCO063-1/3": {
-      "picked": 11388,
-      "won": 4544,
-      "used": 1928,
-      "usedWon": 804
-    },
-    "NOR057": {
-      "picked": 4871,
-      "won": 2218,
-      "used": 718,
-      "usedWon": 204
-    },
-    "NOR030": {
-      "picked": 7467,
-      "won": 3498,
-      "used": 3006,
-      "usedWon": 1217
-    },
-    "NOR023": {
-      "picked": 3408,
-      "won": 1610,
-      "used": 439,
-      "usedWon": 168
-    },
-    "NOR002": {
-      "picked": 4111,
-      "won": 1977,
-      "used": 1391,
-      "usedWon": 774
-    },
-    "NOR064-1/3": {
-      "picked": 11549,
-      "won": 5653,
-      "used": 5322,
-      "usedWon": 2540
-    },
-    "MON003": {
-      "picked": 3974,
-      "won": 2702,
-      "used": 3493,
-      "usedWon": 2347
-    },
-    "MON006": {
-      "picked": 14361,
-      "won": 9370,
-      "used": 5582,
-      "usedWon": 4177
-    },
-    "MON055": {
-      "picked": 9591,
-      "won": 6029,
-      "used": 7063,
-      "usedWon": 4428
-    },
-    "MON014": {
-      "picked": 13708,
-      "won": 8707,
-      "used": 5528,
-      "usedWon": 3668
+      "picked": 24497,
+      "won": 12042,
+      "used": 21546,
+      "usedWon": 10601
     },
     "MON053": {
-      "picked": 9599,
-      "won": 6072,
-      "used": 7070,
-      "usedWon": 4462
+      "picked": 24404,
+      "won": 12014,
+      "used": 21451,
+      "usedWon": 10550
     },
-    "MON056": {
-      "picked": 9635,
-      "won": 6077,
-      "used": 7116,
-      "usedWon": 4439
+    "MON055": {
+      "picked": 24442,
+      "won": 12024,
+      "used": 21450,
+      "usedWon": 10524
     },
-    "MON039": {
-      "picked": 13347,
-      "won": 8329,
-      "used": 4874,
-      "usedWon": 2488
+    "MON006": {
+      "picked": 39817,
+      "won": 19499,
+      "used": 17643,
+      "usedWon": 10459
     },
-    "MON054": {
-      "picked": 9630,
-      "won": 6070,
-      "used": 7084,
-      "usedWon": 4458
+    "MON012": {
+      "picked": 26427,
+      "won": 13002,
+      "used": 11975,
+      "usedWon": 5756
     },
-    "MON031": {
-      "picked": 7951,
-      "won": 5086,
-      "used": 2908,
-      "usedWon": 1818
+    "MON018": {
+      "picked": 24961,
+      "won": 12216,
+      "used": 7421,
+      "usedWon": 3417
     },
-    "MON029": {
-      "picked": 7055,
-      "won": 4456,
-      "used": 2418,
-      "usedWon": 1445
-    },
-    "MON032": {
-      "picked": 7920,
-      "won": 5003,
-      "used": 2868,
-      "usedWon": 1756
-    },
-    "MON008": {
-      "picked": 11261,
-      "won": 7231,
-      "used": 4574,
-      "usedWon": 3122
-    },
-    "MON036": {
-      "picked": 4637,
-      "won": 2921,
-      "used": 315,
-      "usedWon": 164
-    },
-    "MON019": {
-      "picked": 6322,
-      "won": 3932,
-      "used": 1976,
-      "usedWon": 1076
-    },
-    "MON061": {
-      "picked": 4647,
-      "won": 2877,
-      "used": 341,
-      "usedWon": 167
-    },
-    "MON065-1/3": {
-      "picked": 11737,
-      "won": 7688,
-      "used": 5235,
-      "usedWon": 3527
-    },
-    "MON070-1/3": {
-      "picked": 11432,
-      "won": 7117,
-      "used": 1771,
-      "usedWon": 923
-    },
-    "MON002": {
-      "picked": 4049,
-      "won": 2776,
-      "used": 3762,
-      "usedWon": 2577
+    "MON038-1/3": {
+      "picked": 29051,
+      "won": 13969,
+      "used": 20160,
+      "usedWon": 8858
     },
     "MON059": {
-      "picked": 8840,
-      "won": 5638,
-      "used": 3321,
-      "usedWon": 2254
+      "picked": 22516,
+      "won": 11453,
+      "used": 10482,
+      "usedWon": 5780
     },
-    "MON042": {
-      "picked": 7178,
-      "won": 4473,
-      "used": 2381,
-      "usedWon": 1312
+    "MON049": {
+      "picked": 19319,
+      "won": 9679,
+      "used": 8818,
+      "usedWon": 4547
     },
-    "MON035": {
-      "picked": 6992,
-      "won": 4430,
-      "used": 2331,
-      "usedWon": 1378
+    "MON056": {
+      "picked": 24600,
+      "won": 12144,
+      "used": 21563,
+      "usedWon": 10646
     },
     "MON010": {
-      "picked": 11101,
-      "won": 7200,
-      "used": 4293,
-      "usedWon": 2970
+      "picked": 28790,
+      "won": 14303,
+      "used": 12899,
+      "usedWon": 6360
     },
-    "MON045": {
-      "picked": 7209,
-      "won": 4542,
-      "used": 2408,
-      "usedWon": 1373
+    "MON054": {
+      "picked": 24538,
+      "won": 12116,
+      "used": 21495,
+      "usedWon": 10594
     },
-    "MON050": {
-      "picked": 7078,
-      "won": 4530,
-      "used": 2474,
-      "usedWon": 1506
+    "MON039": {
+      "picked": 22877,
+      "won": 10653,
+      "used": 11961,
+      "usedWon": 4123
     },
-    "MON023": {
-      "picked": 3157,
-      "won": 2003,
-      "used": 238,
-      "usedWon": 119
-    },
-    "SCO003": {
-      "picked": 3963,
-      "won": 1399,
-      "used": 800,
-      "usedWon": 299
-    },
-    "SCO018": {
-      "picked": 3437,
-      "won": 1382,
-      "used": 236,
-      "usedWon": 68
-    },
-    "SCO050": {
-      "picked": 5656,
-      "won": 2332,
-      "used": 3574,
-      "usedWon": 1705
-    },
-    "SCO049": {
-      "picked": 4093,
-      "won": 1609,
-      "used": 323,
-      "usedWon": 83
-    },
-    "MON005": {
-      "picked": 3912,
-      "won": 2266,
-      "used": 1888,
-      "usedWon": 1062
-    },
-    "MON044": {
-      "picked": 4588,
-      "won": 2853,
-      "used": 331,
-      "usedWon": 171
-    },
-    "MON021": {
-      "picked": 4726,
-      "won": 2978,
-      "used": 316,
-      "usedWon": 162
-    },
-    "MON033": {
-      "picked": 4749,
-      "won": 2941,
-      "used": 320,
-      "usedWon": 149
-    },
-    "SKE014": {
-      "picked": 14115,
-      "won": 6828,
-      "used": 5421,
-      "usedWon": 2806
-    },
-    "MON069-1/3": {
-      "picked": 11359,
-      "won": 7266,
-      "used": 3620,
-      "usedWon": 2255
-    },
-    "NOR031": {
-      "picked": 7451,
-      "won": 3387,
-      "used": 2988,
-      "usedWon": 1108
-    },
-    "SCO005": {
-      "picked": 3936,
-      "won": 1703,
-      "used": 2767,
-      "usedWon": 1075
-    },
-    "NOR005": {
-      "picked": 4063,
-      "won": 1815,
-      "used": 463,
-      "usedWon": 278
-    },
-    "SCO004": {
-      "picked": 4061,
-      "won": 1849,
-      "used": 3077,
-      "usedWon": 1433
-    },
-    "SKE028": {
-      "picked": 8377,
-      "won": 4157,
-      "used": 3122,
-      "usedWon": 1664
-    },
-    "SKE003": {
-      "picked": 3932,
-      "won": 1777,
-      "used": 639,
-      "usedWon": 341
-    },
-    "SKE027": {
-      "picked": 3722,
-      "won": 1762,
-      "used": 232,
-      "usedWon": 128
-    },
-    "SKE050-1/3": {
-      "picked": 10328,
-      "won": 4962,
-      "used": 2604,
-      "usedWon": 1056
+    "MON014": {
+      "picked": 38869,
+      "won": 19035,
+      "used": 17679,
+      "usedWon": 9173
     },
     "MON052": {
-      "picked": 8831,
-      "won": 5568,
-      "used": 3453,
-      "usedWon": 2175
+      "picked": 20155,
+      "won": 10049,
+      "used": 9120,
+      "usedWon": 4729
     },
-    "MON022": {
-      "picked": 4744,
-      "won": 2959,
-      "used": 321,
-      "usedWon": 148
+    "MON008": {
+      "picked": 28957,
+      "won": 14344,
+      "used": 13205,
+      "usedWon": 6477
+    },
+    "MON015": {
+      "picked": 31005,
+      "won": 15228,
+      "used": 23705,
+      "usedWon": 11290
+    },
+    "MON029": {
+      "picked": 6643,
+      "won": 3168,
+      "used": 1884,
+      "usedWon": 797
+    },
+    "MON065-1/3": {
+      "picked": 33814,
+      "won": 16694,
+      "used": 19440,
+      "usedWon": 9676
+    },
+    "MON066-1/3": {
+      "picked": 30392,
+      "won": 14545,
+      "used": 10247,
+      "usedWon": 3891
+    },
+    "NIL005": {
+      "picked": 7867,
+      "won": 4445,
+      "used": 7867,
+      "usedWon": 4445
+    },
+    "NIL014": {
+      "picked": 39577,
+      "won": 21662,
+      "used": 22526,
+      "usedWon": 13362
+    },
+    "NIL055": {
+      "picked": 30002,
+      "won": 16357,
+      "used": 16175,
+      "usedWon": 8331
+    },
+    "NIL012": {
+      "picked": 28726,
+      "won": 15870,
+      "used": 16136,
+      "usedWon": 8936
+    },
+    "NIL051": {
+      "picked": 37916,
+      "won": 20952,
+      "used": 20326,
+      "usedWon": 13016
+    },
+    "NIL006": {
+      "picked": 39867,
+      "won": 21808,
+      "used": 21663,
+      "usedWon": 14462
+    },
+    "NIL039": {
+      "picked": 18880,
+      "won": 10562,
+      "used": 10305,
+      "usedWon": 5737
+    },
+    "NIL017": {
+      "picked": 32054,
+      "won": 17683,
+      "used": 21341,
+      "usedWon": 11943
+    },
+    "NIL036": {
+      "picked": 25489,
+      "won": 13467,
+      "used": 10762,
+      "usedWon": 4592
+    },
+    "NIL052": {
+      "picked": 9230,
+      "won": 4905,
+      "used": 4868,
+      "usedWon": 2382
+    },
+    "NIL025": {
+      "picked": 31906,
+      "won": 17678,
+      "used": 19952,
+      "usedWon": 11216
+    },
+    "NIL013": {
+      "picked": 19114,
+      "won": 10460,
+      "used": 10092,
+      "usedWon": 5165
+    },
+    "NIL053": {
+      "picked": 22270,
+      "won": 12900,
+      "used": 12943,
+      "usedWon": 8281
+    },
+    "NIL048": {
+      "picked": 29472,
+      "won": 16760,
+      "used": 15647,
+      "usedWon": 10052
+    },
+    "NIL028": {
+      "picked": 16250,
+      "won": 8476,
+      "used": 4982,
+      "usedWon": 1960
+    },
+    "NIL009": {
+      "picked": 28829,
+      "won": 15890,
+      "used": 16113,
+      "usedWon": 8944
+    },
+    "NIL010": {
+      "picked": 28778,
+      "won": 15914,
+      "used": 16092,
+      "usedWon": 8950
+    },
+    "NIL047": {
+      "picked": 19123,
+      "won": 10680,
+      "used": 9250,
+      "usedWon": 5003
+    },
+    "NIL016": {
+      "picked": 9437,
+      "won": 5001,
+      "used": 4813,
+      "usedWon": 2300
+    },
+    "NIL046": {
+      "picked": 9332,
+      "won": 4927,
+      "used": 4712,
+      "usedWon": 2182
     },
     "NIL035": {
-      "picked": 5703,
-      "won": 2559,
-      "used": 783,
-      "usedWon": 271
+      "picked": 2208,
+      "won": 1099,
+      "used": 593,
+      "usedWon": 217
     },
-    "NIL022": {
-      "picked": 6515,
-      "won": 2895,
-      "used": 2512,
-      "usedWon": 870
-    },
-    "NIL027": {
-      "picked": 8166,
-      "won": 3782,
-      "used": 3415,
-      "usedWon": 1481
+    "NIL062-1/3": {
+      "picked": 29966,
+      "won": 16671,
+      "used": 16277,
+      "usedWon": 9496
     },
     "NIL065-1/3": {
-      "picked": 11280,
-      "won": 5203,
-      "used": 3405,
-      "usedWon": 1360
+      "picked": 14598,
+      "won": 7383,
+      "used": 6238,
+      "usedWon": 2935
     },
-    "MON028": {
-      "picked": 7991,
-      "won": 4998,
-      "used": 2875,
-      "usedWon": 1721
+    "NIL060-1/3": {
+      "picked": 14634,
+      "won": 7158,
+      "used": 4221,
+      "usedWon": 1415
     },
-    "MON030": {
-      "picked": 4628,
-      "won": 2860,
-      "used": 330,
-      "usedWon": 156
+    "NIL064-1/3": {
+      "picked": 29931,
+      "won": 16658,
+      "used": 18398,
+      "usedWon": 10625
     },
-    "NOR035": {
-      "picked": 5718,
-      "won": 2600,
-      "used": 820,
-      "usedWon": 270
+    "MON003": {
+      "picked": 8071,
+      "won": 4272,
+      "used": 7552,
+      "usedWon": 3993
     },
-    "NIL041": {
-      "picked": 6542,
-      "won": 2982,
-      "used": 2534,
-      "usedWon": 940
+    "MON011": {
+      "picked": 31777,
+      "won": 15710,
+      "used": 14719,
+      "usedWon": 7437
     },
-    "NIL049": {
-      "picked": 4915,
-      "won": 2217,
-      "used": 575,
-      "usedWon": 168
+    "MON037": {
+      "picked": 14890,
+      "won": 7036,
+      "used": 3148,
+      "usedWon": 1327
     },
-    "NOR003": {
-      "picked": 4044,
-      "won": 1936,
-      "used": 1999,
-      "usedWon": 1055
+    "MON046": {
+      "picked": 25442,
+      "won": 12043,
+      "used": 15247,
+      "usedWon": 6159
     },
-    "SKE004": {
-      "picked": 3967,
-      "won": 1777,
-      "used": 184,
-      "usedWon": 86
+    "MON026": {
+      "picked": 26609,
+      "won": 13328,
+      "used": 20394,
+      "usedWon": 10303
+    },
+    "MON035": {
+      "picked": 6571,
+      "won": 3167,
+      "used": 1942,
+      "usedWon": 874
+    },
+    "MON025": {
+      "picked": 26668,
+      "won": 13262,
+      "used": 20455,
+      "usedWon": 10316
+    },
+    "MON063-1/3": {
+      "picked": 8545,
+      "won": 4156,
+      "used": 1623,
+      "usedWon": 462
+    },
+    "MON068-1/3": {
+      "picked": 30413,
+      "won": 15111,
+      "used": 15192,
+      "usedWon": 7517
+    },
+    "SCO004": {
+      "picked": 8063,
+      "won": 3600,
+      "used": 6035,
+      "usedWon": 2864
+    },
+    "SCO009": {
+      "picked": 39715,
+      "won": 15307,
+      "used": 19099,
+      "usedWon": 8024
+    },
+    "SCO006": {
+      "picked": 39751,
+      "won": 15345,
+      "used": 17654,
+      "usedWon": 8866
+    },
+    "SCO007": {
+      "picked": 39847,
+      "won": 15350,
+      "used": 18877,
+      "usedWon": 7970
+    },
+    "SCO038": {
+      "picked": 32914,
+      "won": 12662,
+      "used": 23055,
+      "usedWon": 8627
+    },
+    "SCO014": {
+      "picked": 39693,
+      "won": 15314,
+      "used": 18519,
+      "usedWon": 7808
+    },
+    "SCO051": {
+      "picked": 25365,
+      "won": 9808,
+      "used": 11613,
+      "usedWon": 4207
+    },
+    "SCO008": {
+      "picked": 30517,
+      "won": 11900,
+      "used": 14171,
+      "usedWon": 5418
+    },
+    "SCO011": {
+      "picked": 36006,
+      "won": 14011,
+      "used": 16727,
+      "usedWon": 6768
+    },
+    "SCO010": {
+      "picked": 30680,
+      "won": 11898,
+      "used": 14218,
+      "usedWon": 5516
+    },
+    "SCO013": {
+      "picked": 18843,
+      "won": 7135,
+      "used": 8543,
+      "usedWon": 2872
+    },
+    "SCO022": {
+      "picked": 24387,
+      "won": 9226,
+      "used": 13464,
+      "usedWon": 4813
+    },
+    "SCO034-1/3": {
+      "picked": 32328,
+      "won": 12361,
+      "used": 23321,
+      "usedWon": 8048
+    },
+    "SCO012": {
+      "picked": 30541,
+      "won": 11874,
+      "used": 14200,
+      "usedWon": 5461
     },
     "SCO015": {
-      "picked": 8125,
-      "won": 3317,
-      "used": 3116,
-      "usedWon": 1268
+      "picked": 11410,
+      "won": 4414,
+      "used": 5153,
+      "usedWon": 1837
+    },
+    "SCO020": {
+      "picked": 9317,
+      "won": 3532,
+      "used": 4170,
+      "usedWon": 1382
+    },
+    "SCO028": {
+      "picked": 27054,
+      "won": 10052,
+      "used": 16502,
+      "usedWon": 4565
+    },
+    "SCO059": {
+      "picked": 6430,
+      "won": 2428,
+      "used": 1637,
+      "usedWon": 487
+    },
+    "SCO047": {
+      "picked": 33356,
+      "won": 13022,
+      "used": 15429,
+      "usedWon": 6183
+    },
+    "SCO042": {
+      "picked": 21003,
+      "won": 7875,
+      "used": 6932,
+      "usedWon": 2149
+    },
+    "SCO048": {
+      "picked": 21302,
+      "won": 8368,
+      "used": 9837,
+      "usedWon": 3838
+    },
+    "SCO063-1/3": {
+      "picked": 29087,
+      "won": 11215,
+      "used": 11930,
+      "usedWon": 4207
+    },
+    "SCO062-1/3": {
+      "picked": 32529,
+      "won": 12703,
+      "used": 18343,
+      "usedWon": 7015
+    },
+    "SCO060-1/3": {
+      "picked": 11680,
+      "won": 4196,
+      "used": 6511,
+      "usedWon": 1921
     },
     "MON001": {
-      "picked": 3995,
-      "won": 2146,
-      "used": 3781,
-      "usedWon": 2008
+      "picked": 8142,
+      "won": 3416,
+      "used": 7750,
+      "usedWon": 3241
     },
-    "NIL040": {
-      "picked": 5583,
-      "won": 2539,
-      "used": 755,
-      "usedWon": 246
+    "MON013": {
+      "picked": 19183,
+      "won": 9298,
+      "used": 8576,
+      "usedWon": 3976
+    },
+    "MON028": {
+      "picked": 7579,
+      "won": 3614,
+      "used": 3288,
+      "usedWon": 1425
+    },
+    "MON027": {
+      "picked": 16040,
+      "won": 8134,
+      "used": 7382,
+      "usedWon": 3832
+    },
+    "MON024": {
+      "picked": 26748,
+      "won": 13414,
+      "used": 20502,
+      "usedWon": 10424
+    },
+    "MON043": {
+      "picked": 6603,
+      "won": 3206,
+      "used": 1913,
+      "usedWon": 833
+    },
+    "SKE002": {
+      "picked": 8021,
+      "won": 3275,
+      "used": 4644,
+      "usedWon": 1722
+    },
+    "SKE007": {
+      "picked": 37103,
+      "won": 16197,
+      "used": 11752,
+      "usedWon": 5548
+    },
+    "SKE006": {
+      "picked": 39795,
+      "won": 17337,
+      "used": 17510,
+      "usedWon": 9685
+    },
+    "SKE022": {
+      "picked": 30381,
+      "won": 13115,
+      "used": 20593,
+      "usedWon": 8641
+    },
+    "SKE008": {
+      "picked": 39742,
+      "won": 17292,
+      "used": 18735,
+      "usedWon": 8715
+    },
+    "SKE012": {
+      "picked": 28547,
+      "won": 12651,
+      "used": 13297,
+      "usedWon": 5936
+    },
+    "SKE046": {
+      "picked": 21991,
+      "won": 10075,
+      "used": 10298,
+      "usedWon": 5174
+    },
+    "SKE010": {
+      "picked": 39688,
+      "won": 17268,
+      "used": 18674,
+      "usedWon": 8713
+    },
+    "SKE019-1/3": {
+      "picked": 34857,
+      "won": 15224,
+      "used": 25337,
+      "usedWon": 10992
+    },
+    "SKE014": {
+      "picked": 39474,
+      "won": 17205,
+      "used": 18077,
+      "usedWon": 8669
+    },
+    "SKE030": {
+      "picked": 15486,
+      "won": 6539,
+      "used": 6592,
+      "usedWon": 2298
+    },
+    "SKE038": {
+      "picked": 36128,
+      "won": 15934,
+      "used": 16768,
+      "usedWon": 8061
+    },
+    "SKE036-1/3": {
+      "picked": 30554,
+      "won": 13042,
+      "used": 20650,
+      "usedWon": 8206
+    },
+    "SKE020-1/3": {
+      "picked": 20728,
+      "won": 8761,
+      "used": 10865,
+      "usedWon": 4227
+    },
+    "SKE047-1/3": {
+      "picked": 34944,
+      "won": 15169,
+      "used": 25196,
+      "usedWon": 10536
+    },
+    "SKE049": {
+      "picked": 6170,
+      "won": 2618,
+      "used": 2089,
+      "usedWon": 774
+    },
+    "SKE016": {
+      "picked": 25241,
+      "won": 11377,
+      "used": 11459,
+      "usedWon": 5736
+    },
+    "SKE015": {
+      "picked": 17930,
+      "won": 7745,
+      "used": 4267,
+      "usedWon": 1730
+    },
+    "SKE017": {
+      "picked": 9119,
+      "won": 3959,
+      "used": 4220,
+      "usedWon": 1720
+    },
+    "SKE025": {
+      "picked": 3736,
+      "won": 1559,
+      "used": 945,
+      "usedWon": 295
+    },
+    "SKE056-1/3": {
+      "picked": 27859,
+      "won": 12212,
+      "used": 12609,
+      "usedWon": 5279
+    },
+    "SKE055-1/3": {
+      "picked": 21990,
+      "won": 9061,
+      "used": 3770,
+      "usedWon": 798
+    },
+    "SKE053-1/3": {
+      "picked": 27873,
+      "won": 12117,
+      "used": 10107,
+      "usedWon": 4253
+    },
+    "SKE051-1/3": {
+      "picked": 13607,
+      "won": 5366,
+      "used": 4172,
+      "usedWon": 1418
+    },
+    "SKE057-1/3": {
+      "picked": 18911,
+      "won": 7878,
+      "used": 8745,
+      "usedWon": 3321
+    },
+    "SCO001": {
+      "picked": 8045,
+      "won": 3529,
+      "used": 7648,
+      "usedWon": 3401
+    },
+    "SCO054": {
+      "picked": 22132,
+      "won": 8989,
+      "used": 10440,
+      "usedWon": 4657
+    },
+    "SCO033": {
+      "picked": 16160,
+      "won": 6032,
+      "used": 3512,
+      "usedWon": 1062
+    },
+    "SCO035": {
+      "picked": 35405,
+      "won": 13813,
+      "used": 21295,
+      "usedWon": 8126
+    },
+    "SCO019": {
+      "picked": 15590,
+      "won": 6070,
+      "used": 6993,
+      "usedWon": 2492
+    },
+    "SCO065-1/3": {
+      "picked": 29161,
+      "won": 11439,
+      "used": 14891,
+      "usedWon": 5783
+    },
+    "NOR005": {
+      "picked": 7884,
+      "won": 4759,
+      "used": 1368,
+      "usedWon": 981
+    },
+    "NOR007": {
+      "picked": 39680,
+      "won": 24255,
+      "used": 24797,
+      "usedWon": 16191
+    },
+    "NOR021": {
+      "picked": 36129,
+      "won": 22094,
+      "used": 27588,
+      "usedWon": 16861
+    },
+    "NOR014": {
+      "picked": 39353,
+      "won": 24079,
+      "used": 23778,
+      "usedWon": 15845
+    },
+    "NOR024": {
+      "picked": 32479,
+      "won": 19770,
+      "used": 20607,
+      "usedWon": 11620
+    },
+    "NOR009": {
+      "picked": 39702,
+      "won": 24268,
+      "used": 24851,
+      "usedWon": 16133
+    },
+    "NOR041": {
+      "picked": 36213,
+      "won": 22541,
+      "used": 20716,
+      "usedWon": 14640
+    },
+    "NOR011": {
+      "picked": 27833,
+      "won": 17171,
+      "used": 16645,
+      "usedWon": 10548
+    },
+    "NOR010": {
+      "picked": 27801,
+      "won": 17185,
+      "used": 16565,
+      "usedWon": 10543
+    },
+    "NOR056": {
+      "picked": 21515,
+      "won": 13802,
+      "used": 13023,
+      "usedWon": 8966
+    },
+    "NOR032-1/3": {
+      "picked": 30358,
+      "won": 18252,
+      "used": 21301,
+      "usedWon": 11177
+    },
+    "NOR037": {
+      "picked": 18204,
+      "won": 11140,
+      "used": 9670,
+      "usedWon": 5659
+    },
+    "NOR051": {
+      "picked": 39691,
+      "won": 24274,
+      "used": 22877,
+      "usedWon": 16029
+    },
+    "NOR006": {
+      "picked": 39773,
+      "won": 24320,
+      "used": 22942,
+      "usedWon": 16636
+    },
+    "NOR027": {
+      "picked": 14853,
+      "won": 9040,
+      "used": 7048,
+      "usedWon": 3662
+    },
+    "NOR048": {
+      "picked": 5794,
+      "won": 3436,
+      "used": 2266,
+      "usedWon": 1164
+    },
+    "NOR038": {
+      "picked": 22066,
+      "won": 12895,
+      "used": 8563,
+      "usedWon": 3438
+    },
+    "NOR054": {
+      "picked": 5646,
+      "won": 3406,
+      "used": 2200,
+      "usedWon": 1144
+    },
+    "NOR013": {
+      "picked": 27899,
+      "won": 17250,
+      "used": 16593,
+      "usedWon": 10454
+    },
+    "NOR028": {
+      "picked": 8432,
+      "won": 5051,
+      "used": 4175,
+      "usedWon": 2149
+    },
+    "NOR049": {
+      "picked": 37447,
+      "won": 23113,
+      "used": 21473,
+      "usedWon": 15122
+    },
+    "NOR008": {
+      "picked": 27816,
+      "won": 17241,
+      "used": 16619,
+      "usedWon": 10493
+    },
+    "NOR061-1/3": {
+      "picked": 32390,
+      "won": 19893,
+      "used": 19963,
+      "usedWon": 11539
+    },
+    "NOR060-1/3": {
+      "picked": 13580,
+      "won": 7505,
+      "used": 3365,
+      "usedWon": 1146
+    },
+    "NOR065-1/3": {
+      "picked": 17419,
+      "won": 9852,
+      "used": 6510,
+      "usedWon": 3137
+    },
+    "NOR064-1/3": {
+      "picked": 29154,
+      "won": 17962,
+      "used": 18237,
+      "usedWon": 11414
+    },
+    "SCO005": {
+      "picked": 7856,
+      "won": 2998,
+      "used": 6840,
+      "usedWon": 2379
+    },
+    "SCO025": {
+      "picked": 27917,
+      "won": 10584,
+      "used": 18051,
+      "usedWon": 6029
+    },
+    "SCO056": {
+      "picked": 14156,
+      "won": 5246,
+      "used": 3876,
+      "usedWon": 1217
+    },
+    "SCO058": {
+      "picked": 11426,
+      "won": 4378,
+      "used": 5309,
+      "usedWon": 1927
+    },
+    "SCO066-1/3": {
+      "picked": 17554,
+      "won": 6463,
+      "used": 7286,
+      "usedWon": 2184
+    },
+    "NIL003": {
+      "picked": 8049,
+      "won": 4245,
+      "used": 6403,
+      "usedWon": 2807
+    },
+    "NIL007": {
+      "picked": 39774,
+      "won": 21745,
+      "used": 23359,
+      "usedWon": 13660
+    },
+    "NIL008": {
+      "picked": 39768,
+      "won": 21726,
+      "used": 23470,
+      "usedWon": 13716
+    },
+    "NIL045": {
+      "picked": 33824,
+      "won": 19011,
+      "used": 18035,
+      "usedWon": 11558
+    },
+    "NIL031": {
+      "picked": 30398,
+      "won": 16361,
+      "used": 17504,
+      "usedWon": 8679
+    },
+    "NIL011": {
+      "picked": 28826,
+      "won": 15853,
+      "used": 16202,
+      "usedWon": 8949
+    },
+    "NIL021": {
+      "picked": 6430,
+      "won": 3501,
+      "used": 2280,
+      "usedWon": 1113
+    },
+    "NIL029-1/3": {
+      "picked": 30814,
+      "won": 16507,
+      "used": 22674,
+      "usedWon": 10812
+    },
+    "NIL057": {
+      "picked": 6341,
+      "won": 3349,
+      "used": 2326,
+      "usedWon": 995
+    },
+    "NIL041": {
+      "picked": 4057,
+      "won": 2089,
+      "used": 1314,
+      "usedWon": 592
     },
     "NIL030": {
-      "picked": 11489,
-      "won": 5379,
-      "used": 5077,
-      "usedWon": 2437
+      "picked": 22401,
+      "won": 12206,
+      "used": 12585,
+      "usedWon": 6827
     },
-    "NIL001": {
-      "picked": 3978,
-      "won": 1669,
-      "used": 490,
-      "usedWon": 197
+    "NIL061-1/3": {
+      "picked": 33106,
+      "won": 18295,
+      "used": 21695,
+      "usedWon": 11869
     },
-    "SKE040": {
-      "picked": 6024,
-      "won": 2962,
-      "used": 3682,
-      "usedWon": 2104
+    "NIL059-1/3": {
+      "picked": 5260,
+      "won": 2695,
+      "used": 1904,
+      "usedWon": 1058
+    },
+    "NIL063-1/3": {
+      "picked": 5240,
+      "won": 2553,
+      "used": 1354,
+      "usedWon": 549
+    },
+    "SCO055": {
+      "picked": 5495,
+      "won": 2034,
+      "used": 910,
+      "usedWon": 263
+    },
+    "SCO021": {
+      "picked": 5361,
+      "won": 1933,
+      "used": 909,
+      "usedWon": 249
+    },
+    "SCO064-1/3": {
+      "picked": 7861,
+      "won": 2824,
+      "used": 1259,
+      "usedWon": 303
+    },
+    "SCO061-1/3": {
+      "picked": 13767,
+      "won": 4655,
+      "used": 3732,
+      "usedWon": 620
+    },
+    "MON031": {
+      "picked": 9357,
+      "won": 4637,
+      "used": 4124,
+      "usedWon": 1972
+    },
+    "MON064-1/3": {
+      "picked": 14243,
+      "won": 6435,
+      "used": 4533,
+      "usedWon": 1421
+    },
+    "SKE005": {
+      "picked": 7994,
+      "won": 3313,
+      "used": 7624,
+      "usedWon": 3157
+    },
+    "SKE013": {
+      "picked": 18649,
+      "won": 8033,
+      "used": 8537,
+      "usedWon": 3416
+    },
+    "SKE033-1/3": {
+      "picked": 30776,
+      "won": 13108,
+      "used": 22522,
+      "usedWon": 8888
+    },
+    "SKE021": {
+      "picked": 18615,
+      "won": 8319,
+      "used": 6917,
+      "usedWon": 3150
+    },
+    "SKE045": {
+      "picked": 8996,
+      "won": 3817,
+      "used": 4131,
+      "usedWon": 1637
+    },
+    "SKE048-1/3": {
+      "picked": 24897,
+      "won": 10508,
+      "used": 4800,
+      "usedWon": 1637
+    },
+    "SKE039": {
+      "picked": 18835,
+      "won": 8309,
+      "used": 8642,
+      "usedWon": 3858
+    },
+    "SKE052-1/3": {
+      "picked": 30849,
+      "won": 13744,
+      "used": 17437,
+      "usedWon": 8071
+    },
+    "SKE001": {
+      "picked": 7970,
+      "won": 4209,
+      "used": 5665,
+      "usedWon": 3163
+    },
+    "SKE031": {
+      "picked": 6210,
+      "won": 2642,
+      "used": 2079,
+      "usedWon": 772
+    },
+    "SKE009": {
+      "picked": 22004,
+      "won": 9704,
+      "used": 7353,
+      "usedWon": 3119
+    },
+    "SKE054-1/3": {
+      "picked": 4852,
+      "won": 1897,
+      "used": 880,
+      "usedWon": 259
+    },
+    "NOR002": {
+      "picked": 8016,
+      "won": 4820,
+      "used": 1986,
+      "usedWon": 1225
+    },
+    "NOR012": {
+      "picked": 17859,
+      "won": 10814,
+      "used": 9268,
+      "usedWon": 5111
+    },
+    "NOR046": {
+      "picked": 3455,
+      "won": 2049,
+      "used": 1034,
+      "usedWon": 470
+    },
+    "NOR029": {
+      "picked": 34988,
+      "won": 21676,
+      "used": 19461,
+      "usedWon": 12771
+    },
+    "NOR047": {
+      "picked": 10770,
+      "won": 6471,
+      "used": 5359,
+      "usedWon": 2803
+    },
+    "NOR062-1/3": {
+      "picked": 29286,
+      "won": 18318,
+      "used": 14986,
+      "usedWon": 9728
+    },
+    "SKE032": {
+      "picked": 16012,
+      "won": 6718,
+      "used": 3805,
+      "usedWon": 1389
+    },
+    "SKE058-1/3": {
+      "picked": 4791,
+      "won": 1870,
+      "used": 820,
+      "usedWon": 219
     },
     "NIL004": {
-      "picked": 4096,
-      "won": 2383,
-      "used": 4048,
-      "usedWon": 2358
+      "picked": 7973,
+      "won": 5500,
+      "used": 7953,
+      "usedWon": 5486
+    },
+    "NIL023": {
+      "picked": 15717,
+      "won": 8655,
+      "used": 7978,
+      "usedWon": 4063
+    },
+    "NIL027": {
+      "picked": 9302,
+      "won": 4996,
+      "used": 4761,
+      "usedWon": 2321
+    },
+    "NIL040": {
+      "picked": 2282,
+      "won": 1138,
+      "used": 648,
+      "usedWon": 247
+    },
+    "NIL020": {
+      "picked": 9259,
+      "won": 4928,
+      "used": 4831,
+      "usedWon": 2414
+    },
+    "SKE003": {
+      "picked": 8043,
+      "won": 3446,
+      "used": 2741,
+      "usedWon": 1201
+    },
+    "SKE028": {
+      "picked": 15544,
+      "won": 6883,
+      "used": 7196,
+      "usedWon": 3226
+    },
+    "SKE035": {
+      "picked": 6054,
+      "won": 2629,
+      "used": 2037,
+      "usedWon": 914
+    },
+    "SKE037": {
+      "picked": 8947,
+      "won": 3783,
+      "used": 4102,
+      "usedWon": 1647
+    },
+    "MON050": {
+      "picked": 6596,
+      "won": 3252,
+      "used": 1851,
+      "usedWon": 799
+    },
+    "MON062": {
+      "picked": 6605,
+      "won": 3211,
+      "used": 1969,
+      "usedWon": 884
+    },
+    "MON070-1/3": {
+      "picked": 4957,
+      "won": 2284,
+      "used": 1178,
+      "usedWon": 393
+    },
+    "SKE004": {
+      "picked": 7972,
+      "won": 3146,
+      "used": 1814,
+      "usedWon": 377
+    },
+    "SCO053": {
+      "picked": 9242,
+      "won": 3505,
+      "used": 4221,
+      "usedWon": 1461
+    },
+    "NOR004": {
+      "picked": 8084,
+      "won": 4891,
+      "used": 6313,
+      "usedWon": 3427
+    },
+    "NOR033": {
+      "picked": 9365,
+      "won": 5497,
+      "used": 2784,
+      "usedWon": 1181
+    },
+    "NOR023": {
+      "picked": 5615,
+      "won": 3447,
+      "used": 2036,
+      "usedWon": 1103
+    },
+    "NOR058": {
+      "picked": 5723,
+      "won": 3400,
+      "used": 2238,
+      "usedWon": 1145
+    },
+    "NOR045": {
+      "picked": 3468,
+      "won": 2017,
+      "used": 978,
+      "usedWon": 436
+    },
+    "NOR015": {
+      "picked": 18147,
+      "won": 10885,
+      "used": 9736,
+      "usedWon": 5059
+    },
+    "NOR052": {
+      "picked": 17911,
+      "won": 10786,
+      "used": 9656,
+      "usedWon": 5127
+    },
+    "NOR050": {
+      "picked": 5695,
+      "won": 3352,
+      "used": 2064,
+      "usedWon": 975
+    },
+    "NOR063-1/3": {
+      "picked": 11781,
+      "won": 6754,
+      "used": 5748,
+      "usedWon": 3001
+    },
+    "NOR030": {
+      "picked": 5767,
+      "won": 3414,
+      "used": 2285,
+      "usedWon": 1142
+    },
+    "MON032": {
+      "picked": 7779,
+      "won": 3616,
+      "used": 3404,
+      "usedWon": 1463
+    },
+    "MON069-1/3": {
+      "picked": 14259,
+      "won": 6872,
+      "used": 6505,
+      "usedWon": 2928
+    },
+    "NOR003": {
+      "picked": 7963,
+      "won": 5241,
+      "used": 4989,
+      "usedWon": 3468
+    },
+    "NOR017": {
+      "picked": 29841,
+      "won": 18118,
+      "used": 16499,
+      "usedWon": 9354
+    },
+    "SCO049": {
+      "picked": 779,
+      "won": 271,
+      "used": 95,
+      "usedWon": 23
+    },
+    "SCO050": {
+      "picked": 2222,
+      "won": 856,
+      "used": 1732,
+      "usedWon": 693
+    },
+    "SCO052": {
+      "picked": 1735,
+      "won": 602,
+      "used": 259,
+      "usedWon": 63
+    },
+    "NOR055": {
+      "picked": 8519,
+      "won": 5188,
+      "used": 4387,
+      "usedWon": 2404
+    },
+    "SKE044": {
+      "picked": 3904,
+      "won": 1594,
+      "used": 1018,
+      "usedWon": 329
+    },
+    "SKE034": {
+      "picked": 3768,
+      "won": 1590,
+      "used": 965,
+      "usedWon": 332
+    },
+    "NIL002": {
+      "picked": 8088,
+      "won": 3900,
+      "used": 8088,
+      "usedWon": 3900
+    },
+    "NOR036": {
+      "picked": 5684,
+      "won": 3390,
+      "used": 2138,
+      "usedWon": 1044
+    },
+    "NOR066-1/3": {
+      "picked": 7955,
+      "won": 4372,
+      "used": 1214,
+      "usedWon": 378
+    },
+    "NIL024": {
+      "picked": 6410,
+      "won": 3460,
+      "used": 2528,
+      "usedWon": 1214
+    },
+    "NIL050": {
+      "picked": 3989,
+      "won": 2061,
+      "used": 1250,
+      "usedWon": 524
+    },
+    "MON005": {
+      "picked": 7908,
+      "won": 3425,
+      "used": 3005,
+      "usedWon": 1217
+    },
+    "MON058": {
+      "picked": 9586,
+      "won": 4635,
+      "used": 4287,
+      "usedWon": 1986
+    },
+    "MON042": {
+      "picked": 5143,
+      "won": 2427,
+      "used": 1387,
+      "usedWon": 576
+    },
+    "SCO041": {
+      "picked": 11389,
+      "won": 4213,
+      "used": 5048,
+      "usedWon": 1599
+    },
+    "NIL058": {
+      "picked": 6362,
+      "won": 3358,
+      "used": 2518,
+      "usedWon": 1209
+    },
+    "SKE027": {
+      "picked": 6118,
+      "won": 2657,
+      "used": 2020,
+      "usedWon": 791
+    },
+    "NOR042": {
+      "picked": 611,
+      "won": 350,
+      "used": 140,
+      "usedWon": 45
+    },
+    "NOR035": {
+      "picked": 1806,
+      "won": 1051,
+      "used": 491,
+      "usedWon": 228
+    },
+    "MON051": {
+      "picked": 2387,
+      "won": 1168,
+      "used": 1870,
+      "usedWon": 953
+    },
+    "NIL001": {
+      "picked": 8023,
+      "won": 3762,
+      "used": 2850,
+      "usedWon": 1059
+    },
+    "NIL066-1/3": {
+      "picked": 12299,
+      "won": 5850,
+      "used": 5786,
+      "usedWon": 2083
+    },
+    "MON019": {
+      "picked": 4234,
+      "won": 2047,
+      "used": 872,
+      "usedWon": 355
+    },
+    "SKE050-1/3": {
+      "picked": 4787,
+      "won": 1875,
+      "used": 915,
+      "usedWon": 297
+    },
+    "NOR031": {
+      "picked": 17594,
+      "won": 10426,
+      "used": 5301,
+      "usedWon": 2276
+    },
+    "SCO002": {
+      "picked": 8087,
+      "won": 2443,
+      "used": 1230,
+      "usedWon": 270
+    },
+    "SCO031": {
+      "picked": 6372,
+      "won": 2357,
+      "used": 1632,
+      "usedWon": 477
+    },
+    "SCO018": {
+      "picked": 8205,
+      "won": 3179,
+      "used": 1992,
+      "usedWon": 703
+    },
+    "MON067-1/3": {
+      "picked": 5092,
+      "won": 2398,
+      "used": 1298,
+      "usedWon": 525
+    },
+    "SKE029": {
+      "picked": 3800,
+      "won": 1513,
+      "used": 975,
+      "usedWon": 315
+    },
+    "NIL042": {
+      "picked": 6517,
+      "won": 3440,
+      "used": 2407,
+      "usedWon": 1057
+    },
+    "MON045": {
+      "picked": 5219,
+      "won": 2379,
+      "used": 1426,
+      "usedWon": 557
+    },
+    "NOR001": {
+      "picked": 8053,
+      "won": 4702,
+      "used": 2914,
+      "usedWon": 1654
+    },
+    "NOR059-1/3": {
+      "picked": 4752,
+      "won": 2696,
+      "used": 1724,
+      "usedWon": 1017
+    },
+    "MON034": {
+      "picked": 6725,
+      "won": 3335,
+      "used": 1996,
+      "usedWon": 922
+    },
+    "SKE026": {
+      "picked": 3832,
+      "won": 1548,
+      "used": 1000,
+      "usedWon": 347
+    },
+    "MON060": {
+      "picked": 6642,
+      "won": 3275,
+      "used": 1910,
+      "usedWon": 836
+    },
+    "SCO032": {
+      "picked": 11340,
+      "won": 4314,
+      "used": 5118,
+      "usedWon": 1805
+    },
+    "SCO067-1/3": {
+      "picked": 4917,
+      "won": 1738,
+      "used": 696,
+      "usedWon": 161
+    },
+    "SCO003": {
+      "picked": 7949,
+      "won": 2838,
+      "used": 4908,
+      "usedWon": 1542
+    },
+    "NIL043": {
+      "picked": 2241,
+      "won": 1187,
+      "used": 1948,
+      "usedWon": 1053
+    },
+    "NIL049": {
+      "picked": 1081,
+      "won": 546,
+      "used": 251,
+      "usedWon": 80
+    },
+    "MON002": {
+      "picked": 7982,
+      "won": 4721,
+      "used": 7517,
+      "usedWon": 4496
+    },
+    "NIL044": {
+      "picked": 2143,
+      "won": 1078,
+      "used": 555,
+      "usedWon": 185
+    },
+    "SKE041": {
+      "picked": 3921,
+      "won": 1593,
+      "used": 987,
+      "usedWon": 323
+    },
+    "NOR044": {
+      "picked": 1869,
+      "won": 1121,
+      "used": 1675,
+      "usedWon": 1035
+    },
+    "NIL022": {
+      "picked": 4113,
+      "won": 2089,
+      "used": 1338,
+      "usedWon": 531
+    },
+    "NIL054": {
+      "picked": 1034,
+      "won": 517,
+      "used": 255,
+      "usedWon": 92
+    },
+    "MON044": {
+      "picked": 1165,
+      "won": 528,
+      "used": 186,
+      "usedWon": 55
+    },
+    "MON021": {
+      "picked": 1182,
+      "won": 572,
+      "used": 192,
+      "usedWon": 68
+    },
+    "MON023": {
+      "picked": 5344,
+      "won": 2529,
+      "used": 1544,
+      "usedWon": 654
+    },
+    "SKE040": {
+      "picked": 2048,
+      "won": 827,
+      "used": 1571,
+      "usedWon": 661
+    },
+    "MON030": {
+      "picked": 803,
+      "won": 347,
+      "used": 118,
+      "usedWon": 34
+    },
+    "SCO017": {
+      "picked": 3213,
+      "won": 1157,
+      "used": 455,
+      "usedWon": 123
+    },
+    "MON033": {
+      "picked": 1210,
+      "won": 551,
+      "used": 187,
+      "usedWon": 63
+    },
+    "MON061": {
+      "picked": 752,
+      "won": 331,
+      "used": 117,
+      "usedWon": 30
+    },
+    "MON022": {
+      "picked": 807,
+      "won": 370,
+      "used": 123,
+      "usedWon": 39
+    },
+    "NOR057": {
+      "picked": 827,
+      "won": 463,
+      "used": 194,
+      "usedWon": 70
+    },
+    "MON036": {
+      "picked": 730,
+      "won": 324,
+      "used": 127,
+      "usedWon": 35
+    },
+    "NIL015": {
+      "picked": 1038,
+      "won": 495,
+      "used": 258,
+      "usedWon": 86
     }
   }
 }

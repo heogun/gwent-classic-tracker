@@ -1,4 +1,5 @@
 // Adapted from Wanesia/gwent-classic-multiplayer i18n.js (see NOTICE.txt)
+import play from '../lang/play.ko.js'
 import ko from '../lang/ko.js'
 import cards from '../lang/cards.ko.js'
 
@@ -36,5 +37,6 @@ function t(key, vars) {
 
 
 register('ko', ko)
+register('ko', play)
 register('ko', {cards})
 export { register, t }
